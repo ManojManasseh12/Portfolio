@@ -27,6 +27,7 @@ export const socialLinks = {
 export const heroContent = {
   greeting: "Hi, I'm Manoj",
   titleHighlight: "Software Developer",
+  titlePhrases: ["Software Developer", "React.js Developer", "Gen AI Builder"],
   subtitle:
     "Building React.js applications, REST API integrations and AI-powered tools — currently exploring LLMs, RAG and LangChain through a Generative AI internship.",
   ctaPrimary: { text: "View My Work", href: "#projects" },

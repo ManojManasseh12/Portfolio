@@ -1,3 +1,4 @@
+import { useCallback, useState } from 'react';
 import Preloader from './components/Preloader'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -13,12 +14,15 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 
 function App() {
+  const [heroReady, setHeroReady] = useState(false);
+  const handlePreloaderFinish = useCallback(() => setHeroReady(true), []);
+
   return (
     <>
-      <Preloader />
+      <Preloader onFinish={handlePreloaderFinish} />
       <Navbar />
       <main>
-        <Hero />
+        <Hero ready={heroReady} />
         <About />
         <TechnicalSkills />
         <Services />

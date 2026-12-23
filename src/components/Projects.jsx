@@ -1,4 +1,5 @@
 import { projects, socialLinks } from '../data/portfolioData';
+import Spotlight from './Spotlight';
 
 // Optional: drop a 16:9 thumbnail at src/assets/projects/<project-id>.(png|jpg|webp)
 const thumbnails = import.meta.glob('../assets/projects/*.{png,jpg,jpeg,webp}', { eager: true, import: 'default' });
@@ -37,12 +38,13 @@ const ProjectCard = ({ project, aosDelay }) => {
           : 'bg-white/10 hover:bg-white/20'
       }`}
     >
-      <div className={`rounded-2xl p-6 md:p-8 h-full backdrop-blur-md transition-all duration-500 ${
+      <div className={`relative overflow-hidden rounded-2xl p-6 md:p-8 h-full backdrop-blur-md transition-all duration-500 ${
         project.isFlagship 
           ? 'bg-[#0d1521]/95 group-hover:bg-[#0d1521]/90' 
           : 'bg-[#101a2b]/90 group-hover:bg-[#101a2b]/80'
       }`}>
-      <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-start">
+      <Spotlight />
+      <div className="relative z-10 flex flex-col md:flex-row gap-6 md:gap-8 items-start">
 
         {/* Small thumbnail — right side on desktop, on top on mobile */}
         {thumbnail && (

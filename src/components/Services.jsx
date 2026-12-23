@@ -78,10 +78,10 @@ const Services = () => {
       ref={containerRef}
       className="pt-24 pb-32 px-6 md:px-12 w-full relative overflow-hidden font-sans bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:80px_80px]"
     >
-      <div className="max-w-6xl mx-auto relative md:h-[1600px]">
+      <div className="max-w-6xl mx-auto relative lg:h-[1600px]">
         
         {/* Header Content */}
-        <div data-aos="fade-up" className="md:absolute top-10 left-0 md:w-[450px] z-20 mb-16 md:mb-0">
+        <div data-aos="fade-up" className="lg:absolute lg:top-10 lg:left-0 lg:w-[450px] z-20 mb-16 lg:mb-0">
           <div className="inline-block border border-white/15 rounded-full px-5 py-1.5 text-sm text-white/60 font-bold mb-8 shadow-sm bg-white/5">
             {skillsContent.badge}
           </div>
@@ -100,7 +100,7 @@ const Services = () => {
 
         {/* Desktop SVG Animated Dashed Line */}
         <svg 
-          className="hidden md:block absolute top-0 left-0 w-full h-[1600px] pointer-events-none z-0" 
+          className="hidden lg:block absolute top-0 left-0 w-full h-[1600px] pointer-events-none z-0" 
           viewBox="0 0 1000 1600" 
           preserveAspectRatio="none"
         >
@@ -127,7 +127,7 @@ const Services = () => {
 
         {/* Mobile Animated Vertical Dashed Line */}
         <svg 
-          className="md:hidden absolute top-0 left-[50%] -translate-x-1/2 w-4 h-[100%] pointer-events-none z-0" 
+          className="lg:hidden absolute top-0 left-[50%] -translate-x-1/2 w-4 h-[100%] pointer-events-none z-0" 
           viewBox="0 0 4 100" 
           preserveAspectRatio="none"
         >
@@ -153,14 +153,14 @@ const Services = () => {
         </svg>
 
         {/* Cards Container */}
-        <div className="flex flex-col gap-8 md:gap-12 items-center md:block relative z-10 w-full pt-4 md:pt-0 pb-12 md:pb-0">
+        <div className="flex flex-col gap-8 md:gap-12 items-center lg:block relative z-10 w-full pt-4 lg:pt-0 pb-12 lg:pb-0">
           
           {skillsContent.cards.map((card, index) => {
             const positions = [
-              "md:absolute md:top-[280px] md:right-[5%] lg:right-[10%] rotate-2 md:rotate-6",
-              "md:absolute md:top-[650px] md:left-[5%] lg:left-[10%] -rotate-2 md:-rotate-6",
-              "md:absolute md:top-[950px] md:right-[5%] lg:right-[15%] rotate-1 md:rotate-3",
-              "md:absolute md:top-[1280px] md:left-[15%] lg:left-[25%] -rotate-1 md:-rotate-3",
+              "lg:absolute lg:top-[280px] lg:right-[10%] rotate-2 lg:rotate-6",
+              "lg:absolute lg:top-[650px] lg:left-[10%] -rotate-2 lg:-rotate-6",
+              "lg:absolute lg:top-[950px] lg:right-[15%] rotate-1 lg:rotate-3",
+              "lg:absolute lg:top-[1280px] lg:left-[25%] -rotate-1 lg:-rotate-3",
             ];
             const aosTypes = ["fade-left", "fade-right", "fade-left", "fade-right"];
             const aosDelays = ["100", "200", "300", "400"];
@@ -184,7 +184,7 @@ const Services = () => {
           <div 
             data-aos="fade-in" 
             data-aos-delay="600"
-            className="hidden md:block absolute top-[1500px] left-[60%] font-['Caveat',cursive] text-3xl text-white/50 rotate-6"
+            className="hidden lg:block absolute top-[1500px] left-[60%] font-['Caveat',cursive] text-3xl text-white/50 rotate-6"
           >
             {skillsContent.endText}
           </div>

@@ -1,4 +1,6 @@
+import { useRef } from 'react';
 import { internshipsList } from '../data/portfolioData';
+import ExperienceProgressLine from './ExperienceProgressLine';
 
 const InternshipCard = ({ intern, index }) => (
   <div 
@@ -65,6 +67,8 @@ const InternshipCard = ({ intern, index }) => (
 );
 
 const Internships = () => {
+  const gridRef = useRef(null);
+
   return (
     <section id="experience" className="bg-[#0b1220] pt-24 pb-32 px-6 md:px-12 w-full relative overflow-hidden font-sans bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:80px_80px]">
       
@@ -87,10 +91,16 @@ const Internships = () => {
         </div>
 
         {/* Internship Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-8 items-stretch lg:auto-rows-[1fr]">
-          {internshipsList.map((intern, index) => (
-            <InternshipCard key={intern.organization} intern={intern} index={index} />
-          ))}
+        <div className="relative">
+          <div
+            ref={gridRef}
+            className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-8 items-stretch lg:auto-rows-[1fr]"
+          >
+            {internshipsList.map((intern, index) => (
+              <InternshipCard key={intern.organization} intern={intern} index={index} />
+            ))}
+          </div>
+          <ExperienceProgressLine targetRef={gridRef} />
         </div>
 
       </div>

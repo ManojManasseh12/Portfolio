@@ -8,13 +8,23 @@ const heroVideo = Object.values(heroVideos)[0];
 const heroPhotos = import.meta.glob('../assets/about/avatar-formal.{png,jpg,jpeg,webp}', { eager: true, import: 'default' });
 const heroPhoto = Object.values(heroPhotos)[0];
 import { heroContent, personalInfo, socialLinks } from '../data/portfolioData';
+import Typewriter from './Typewriter';
 
-const Hero = () => {
+const titlePhrases =
+  heroContent.titlePhrases?.length > 0
+    ? heroContent.titlePhrases
+    : [heroContent.titleHighlight];
+
+const Hero = ({ ready = true }) => {
   const videoRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted] = useState(false);
 
   useEffect(() => {
+    // Wait until the preloader has finished exiting so the entrance
+    // animations aren't played while hidden behind it.
+    if (!ready) return undefined;
+
     AOS.init({
       duration: 1000,
       once: true,
@@ -34,7 +44,7 @@ const Hero = () => {
     document.querySelectorAll('[data-aos]').forEach((el) => revealObserver.observe(el));
     // Video does NOT autoplay anymore
     return () => revealObserver.disconnect();
-  }, []);
+  }, [ready]);
 
   const toggleVideo = (e) => {
     e.stopPropagation();
@@ -117,7 +127,15 @@ const Hero = () => {
             data-aos="fade-up"
             className="text-white text-3xl md:text-5xl font-bold mb-4 tracking-tight"
           >
-            {heroContent.greeting}, <br /> <span className="text-[#52dec5]">{heroContent.titleHighlight}</span>
+            <span className="sr-only">
+              {heroContent.greeting}, {heroContent.titleHighlight}
+            </span>
+            <span aria-hidden="true">
+              {heroContent.greeting}, <br />{' '}
+              <span className="text-[#52dec5]">
+                <Typewriter phrases={titlePhrases} ready={ready} />
+              </span>
+            </span>
           </h1>
 
           {/* Subheading */}

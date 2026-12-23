@@ -2,6 +2,8 @@
 
 @theme {
   --animate-float: float 6s ease-in-out infinite;
+  --animate-blink: blink 1s step-end infinite;
+  --animate-fade-in: fade-in 300ms ease-out;
 
   --color-red-50: #ecfdf8;
   --color-red-100: #d1fae5;
@@ -16,6 +18,16 @@
   @keyframes float {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-20px); }
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 }
 
@@ -40,6 +52,23 @@ section[id] {
   scroll-margin-top: 5rem;
 }
 
+/* Cursor spotlight overlay (enabled only on fine, hover-capable pointers) */
+.spotlight {
+  opacity: 0;
+  background: radial-gradient(
+    circle 300px at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+    rgba(82, 222, 197, 0.12),
+    transparent 70%
+  );
+  transition: opacity 300ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .spotlight {
+    opacity: 1;
+  }
+}
+
 [data-aos="drop-bounce"] {
   opacity: 0;
 }
@@ -54,4 +83,17 @@ section[id] {
   80% { transform: translateY(0); opacity: 1; }
   90% { transform: translateY(-15px); opacity: 1; }
   100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Reduced motion: keep scroll-reveal content visible and static */
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .spotlight {
+    display: none;
+  }
 }

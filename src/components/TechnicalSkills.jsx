@@ -1,4 +1,5 @@
 import { technicalSkills } from '../data/portfolioData';
+import Spotlight from './Spotlight';
 
 const SkillChip = ({ name }) => (
   <span className="px-3 py-1.5 text-xs md:text-sm font-bold text-white/80 bg-white/5 rounded-full border border-white/10 hover:bg-red-500/20 hover:border-red-500/30 hover:text-red-200 transition-all duration-300 cursor-default">
@@ -10,9 +11,10 @@ const SkillCard = ({ category, index }) => (
   <div 
     data-aos="fade-up"
     data-aos-delay={index * 100}
-    className="h-full flex flex-col bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6 hover:scale-[1.02] hover:border-red-500/30 hover:shadow-[0_20px_50px_rgba(82,222,197,0.08)] transition-all duration-500 group"
+    className="h-full flex flex-col relative overflow-hidden bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6 hover:scale-[1.02] hover:border-red-500/30 hover:shadow-[0_20px_50px_rgba(82,222,197,0.08)] transition-all duration-500 group"
   >
-    <div className="flex items-center justify-between mb-5 pb-3 border-b border-white/10">
+    <Spotlight />
+    <div className="relative z-10 flex items-center justify-between mb-5 pb-3 border-b border-white/10">
       <h3 className="text-white text-base md:text-lg font-black tracking-tight uppercase group-hover:text-red-400 transition-colors">
         {category.title}
       </h3>
@@ -20,7 +22,7 @@ const SkillCard = ({ category, index }) => (
         0{index + 1}
       </span>
     </div>
-    <div className="flex flex-wrap gap-2 content-start flex-1">
+    <div className="relative z-10 flex flex-wrap gap-2 content-start flex-1">
       {category.skills.map((skill) => (
         <SkillChip key={skill.name} name={skill.name} />
       ))}

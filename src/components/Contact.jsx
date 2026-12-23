@@ -268,7 +268,7 @@ const Contact = () => {
 
             {/* Success Feedback banner */}
             {feedback && (
-              <div className="text-xs font-semibold py-2.5 px-4 rounded-xl text-center bg-white/15 backdrop-blur-sm border border-white/20 text-white animate-fade-in">
+              <div className="text-xs font-semibold py-2.5 px-4 rounded-xl text-center bg-white/15 backdrop-blur-sm border border-white/20 text-white animate-fade-in motion-reduce:animate-none">
                 {feedback}
               </div>
             )}

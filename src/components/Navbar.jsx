@@ -1,9 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { personalInfo } from '../data/portfolioData';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const menuButtonRef = useRef(null);
 
   // Handle scroll to make navbar more solid
   useEffect(() => {
@@ -17,6 +18,21 @@ const Navbar = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Close the mobile menu with Escape and return focus to the toggle.
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen]);
 
   const navLinks = ['Home', 'About', 'Skills', 'Projects', 'Experience', 'Education', 'Contact'];
 
@@ -56,7 +72,7 @@ const Navbar = () => {
         </div>
 
         {/* Center: Desktop Menu Links */}
-        <div className="hidden md:flex items-center space-x-5 lg:space-x-8 text-sm lg:text-base">
+        <div className="hidden lg:flex items-center space-x-5 xl:space-x-8 text-sm xl:text-base">
           {navLinks.map((link) => (
             <a 
               key={link} 
@@ -71,7 +87,7 @@ const Navbar = () => {
           ))}
         </div>
 
-        <div className="hidden md:block shrink-0">
+        <div className="hidden lg:block shrink-0">
           <a 
             href="#contact"
             onClick={handleHireMe}
@@ -82,10 +98,15 @@ const Navbar = () => {
         </div>
 
         {/* Mobile Hamburger Menu Icon */}
-        <div className="md:hidden flex items-center">
+        <div className="lg:hidden flex items-center">
           <button 
-            onClick={() => setIsOpen(!isOpen)}
-            className="text-white focus:outline-none p-2"
+            ref={menuButtonRef}
+            type="button"
+            onClick={() => setIsOpen((open) => !open)}
+            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+            className="text-white rounded-md p-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#52dec5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1220]"
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {isOpen ? (
@@ -100,8 +121,11 @@ const Navbar = () => {
 
       {/* Mobile Slide-Down Menu */}
       <div 
-        className={`md:hidden absolute top-full left-0 w-full transition-all duration-300 overflow-hidden ${
-          isOpen ? 'max-h-96 py-4 opacity-100 bg-black/95 border-b border-white/10 shadow-2xl backdrop-blur-md' : 'max-h-0 opacity-0 bg-transparent'
+        id="mobile-navigation"
+        aria-hidden={!isOpen}
+        inert={!isOpen}
+        className={`lg:hidden absolute top-full left-0 w-full transition-all duration-300 overflow-hidden ${
+          isOpen ? 'max-h-[32rem] py-4 opacity-100 bg-black/95 border-b border-white/10 shadow-2xl backdrop-blur-md' : 'max-h-0 opacity-0 bg-transparent'
         }`}
       >
         <div className="flex flex-col px-6 space-y-4">

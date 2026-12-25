@@ -1,22 +1,79 @@
 import { useState, useEffect, useRef } from 'react';
 import { personalInfo } from '../data/portfolioData';
+import { scrollToSection, scrollToTop } from '../utils/scroll';
+import useMagnetic from '../hooks/useMagnetic';
+
+const NAV_LINKS = [
+  { label: 'Home', id: 'hero' },
+  { label: 'About', id: 'about' },
+  { label: 'Skills', id: 'skills' },
+  { label: 'Projects', id: 'projects' },
+  { label: 'Experience', id: 'experience' },
+  { label: 'Education', id: 'education' },
+  { label: 'Contact', id: 'contact' },
+];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('hero');
   const menuButtonRef = useRef(null);
+  const progressRef = useRef(null);
+  const scrolledRef = useRef(false);
+  const activeSectionRef = useRef('hero');
+  const hireMeRef = useRef(null);
 
-  // Handle scroll to make navbar more solid
+  useMagnetic(hireMeRef, { strength: 0.18, max: 6 });
+
+  // One rAF-throttled scroll listener drives the scroll progress bar, the
+  // scrolled navbar style, and the active section link.
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
+    let frameId = null;
+
+    const update = () => {
+      frameId = null;
+      const scrollY = window.scrollY;
+
+      const nextScrolled = scrollY > 50;
+      if (nextScrolled !== scrolledRef.current) {
+        scrolledRef.current = nextScrolled;
+        setIsScrolled(nextScrolled);
+      }
+
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? Math.min(1, Math.max(0, scrollY / scrollable)) : 0;
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${progress})`;
+      }
+
+      const threshold = window.innerHeight * 0.35;
+      let current = 'hero';
+      for (const link of NAV_LINKS) {
+        if (link.id === 'hero') continue;
+        const section = document.getElementById(link.id);
+        if (section && section.getBoundingClientRect().top <= threshold) {
+          current = link.id;
+        }
+      }
+      if (current !== activeSectionRef.current) {
+        activeSectionRef.current = current;
+        setActiveSection(current);
       }
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    const schedule = () => {
+      if (frameId === null) frameId = window.requestAnimationFrame(update);
+    };
+
+    schedule();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+
+    return () => {
+      if (frameId !== null) window.cancelAnimationFrame(frameId);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
   }, []);
 
   // Close the mobile menu with Escape and return focus to the toggle.
@@ -34,64 +91,72 @@ const Navbar = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen]);
 
-  const navLinks = ['Home', 'About', 'Skills', 'Projects', 'Experience', 'Education', 'Contact'];
-
   const handleNavClick = (e, link) => {
     e.preventDefault();
-    if (link === 'Home') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (link.id === 'hero') {
+      scrollToTop();
     } else {
-      const target = document.querySelector(`#${link.toLowerCase()}`);
-      if (target) target.scrollIntoView({ behavior: 'smooth' });
+      scrollToSection(`#${link.id}`);
     }
   };
 
   const handleHireMe = (e) => {
     e.preventDefault();
-    const target = document.querySelector('#contact');
-    if (target) target.scrollIntoView({ behavior: 'smooth' });
+    scrollToSection('#contact');
   };
 
   return (
-    <nav 
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-        isOpen 
-          ? 'bg-black/95 border-b border-white/10 py-4 backdrop-blur-md shadow-2xl'
-          : isScrolled 
-            ? 'bg-black/85 backdrop-blur-md border-b border-white/10 py-4 shadow-lg' 
-            : 'bg-transparent py-6'
-      }`}
-    >
+    <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isOpen ? 'bg-black/95 border-b border-white/10 py-4 backdrop-blur-md shadow-2xl' : isScrolled ? 'bg-black/85 backdrop-blur-md border-b border-white/10 py-4 shadow-lg' : 'bg-transparent py-6'}`}>
+      {/* Scroll progress line */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[2px] overflow-hidden">
+        <div
+          ref={progressRef}
+          className="h-full w-full origin-left bg-gradient-to-r from-brand-600 via-brand to-brand-200"
+          style={{ transform: 'scaleX(0)' }}
+        />
+      </div>
+
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
-        
+
         {/* Left Side: Logo/Name */}
         <div className="flex items-center">
           <a href="#" className="text-white text-2xl font-black tracking-tight whitespace-nowrap">
-            {personalInfo.brandName}<span className="text-red-500">.</span>
+            {personalInfo.brandName}<span className="text-brand-500">.</span>
           </a>
         </div>
 
         {/* Center: Desktop Menu Links */}
         <div className="hidden lg:flex items-center space-x-5 xl:space-x-8 text-sm xl:text-base">
-          {navLinks.map((link) => (
-            <a 
-              key={link} 
-              href={link === 'Home' ? '#' : `#${link.toLowerCase()}`}
-              onClick={(e) => handleNavClick(e, link)}
-              className="text-white/80 hover:text-white font-medium relative group transition-colors duration-300 cursor-pointer whitespace-nowrap"
-            >
-              {link}
-              {/* Smooth hover underline */}
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-red-500 transition-all duration-300 group-hover:w-full"></span>
-            </a>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const isActive = activeSection === link.id;
+            return (
+              <a
+                key={link.id}
+                href={link.id === 'hero' ? '#' : `#${link.id}`}
+                onClick={(e) => handleNavClick(e, link)}
+                aria-current={isActive ? 'location' : undefined}
+                className={`font-medium relative group transition-colors duration-[var(--motion-standard)] ease-out-expo cursor-pointer whitespace-nowrap ${
+                  isActive ? 'text-white' : 'text-white/70 hover:text-white'
+                }`}
+              >
+                {link.label}
+                {/* Smooth hover / active underline */}
+                <span
+                  className={`absolute -bottom-1 left-0 h-0.5 bg-brand-500 transition-all duration-[var(--motion-standard)] ease-out-expo ${
+                    isActive ? 'w-full' : 'w-0 group-hover:w-full'
+                  }`}
+                />
+              </a>
+            );
+          })}
         </div>
 
         <div className="hidden lg:block shrink-0">
-          <a 
+          <a
+            ref={hireMeRef}
             href="#contact"
             onClick={handleHireMe}
-            className="px-5 lg:px-6 py-2 lg:py-2.5 rounded-full bg-white/10 border border-white/20 text-white font-semibold hover:bg-white/20 hover:shadow-[0_0_15px_rgba(255,255,255,0.2)] transition-all duration-300 backdrop-blur-md cursor-pointer whitespace-nowrap text-sm lg:text-base inline-block"
+            className="px-5 lg:px-6 py-2 lg:py-2.5 rounded-full bg-white/10 border border-white/20 text-white font-semibold hover:bg-white/20 hover:shadow-[0_0_15px_rgba(255,255,255,0.2)] transition-all duration-[var(--motion-standard)] ease-out-expo active:scale-95 backdrop-blur-md cursor-pointer whitespace-nowrap text-sm lg:text-base inline-block"
           >
             Hire Me
           </a>
@@ -99,14 +164,14 @@ const Navbar = () => {
 
         {/* Mobile Hamburger Menu Icon */}
         <div className="lg:hidden flex items-center">
-          <button 
+          <button
             ref={menuButtonRef}
             type="button"
             onClick={() => setIsOpen((open) => !open)}
             aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={isOpen}
             aria-controls="mobile-navigation"
-            className="text-white rounded-md p-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#52dec5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1220]"
+            className="text-white rounded-md p-2 transition-transform duration-[var(--motion-micro)] ease-out-expo active:scale-90"
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {isOpen ? (
@@ -120,7 +185,7 @@ const Navbar = () => {
       </div>
 
       {/* Mobile Slide-Down Menu */}
-      <div 
+      <div
         id="mobile-navigation"
         aria-hidden={!isOpen}
         inert={!isOpen}
@@ -129,21 +194,24 @@ const Navbar = () => {
         }`}
       >
         <div className="flex flex-col px-6 space-y-4">
-          {navLinks.map((link) => (
-            <a 
-              key={link} 
-              href={link === 'Home' ? '#' : `#${link.toLowerCase()}`}
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.id}
+              href={link.id === 'hero' ? '#' : `#${link.id}`}
               onClick={(e) => { handleNavClick(e, link); setIsOpen(false); }}
-              className="text-white font-bold text-lg border-b border-white/20 pb-2 transition-colors cursor-pointer hover:text-[#52dec5]"
+              aria-current={activeSection === link.id ? 'location' : undefined}
+              className={`font-bold text-lg border-b border-white/20 pb-2 transition-colors cursor-pointer hover:text-brand ${
+                activeSection === link.id ? 'text-brand' : 'text-white'
+              }`}
             >
-              {link}
+              {link.label}
             </a>
           ))}
           <div className="pt-4 pb-2">
-             <a 
+             <a
                href="#contact"
-               onClick={(e) => { handleHireMe(e); setIsOpen(false); }} 
-               className="inline-block px-6 py-3 rounded-full bg-white text-[#187e71] font-black hover:bg-[#52dec5] hover:text-[#0b1220] transition-colors w-full text-center shadow-lg cursor-pointer"
+               onClick={(e) => { handleHireMe(e); setIsOpen(false); }}
+               className="inline-block px-6 py-3 rounded-full bg-white text-brand-700 font-black hover:bg-brand hover:text-navy transition-colors duration-[var(--motion-standard)] ease-out-expo active:scale-95 w-full text-center shadow-lg cursor-pointer"
              >
                Hire Me
              </a>

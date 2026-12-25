@@ -1,19 +1,35 @@
 @import "tailwindcss";
 
 @theme {
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-blink: blink 1s step-end infinite;
-  --animate-fade-in: fade-in 300ms ease-out;
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
 
-  --color-red-50: #ecfdf8;
-  --color-red-100: #d1fae5;
-  --color-red-200: #a7f3d0;
-  --color-red-300: #6ee7c2;
-  --color-red-400: #52dec5;
-  --color-red-500: #35c9b1;
-  --color-red-600: #22a994;
-  --color-red-700: #187e71;
-  --color-red-900: #0b443f;
+  --animate-float: float 6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  --animate-blink: blink 1s step-end infinite;
+  --animate-fade-in: fade-in 300ms cubic-bezier(0.23, 1, 0.32, 1);
+
+  --color-brand: #52dec5;
+  --color-brand-50: #ecfdf8;
+  --color-brand-100: #d1fae5;
+  --color-brand-200: #a7f3d0;
+  --color-brand-300: #6ee7c2;
+  --color-brand-400: #52dec5;
+  --color-brand-500: #35c9b1;
+  --color-brand-600: #22a994;
+  --color-brand-700: #187e71;
+  --color-brand-900: #0b443f;
+
+  --color-navy: #0b1220;
+  --color-surface: #111c2e;
+  --color-surface-deep: #0d1521;
+  --color-surface-alt: #101a2b;
+  --color-surface-hover: #121c2e;
+  --color-surface-active: #163e45;
+
+  --color-danger-300: #fda4af;
+  --color-danger-400: #fb7185;
+  --color-danger-800: #991b1b;
+  --color-danger-900: #7f1d1d;
 
   @keyframes float {
     0%, 100% { transform: translateY(0); }
@@ -33,11 +49,22 @@
 
 :root {
   color-scheme: dark;
-  --portfolio-background: #0b1220;
+  --portfolio-background: var(--color-navy);
+
+  /* Motion tokens — keep in sync with src/utils/motion.js */
+  --motion-micro: 180ms;
+  --motion-standard: 300ms;
+  --motion-reveal: 700ms;
+  --motion-cinematic: 1100ms;
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
 }
 
 body {
@@ -60,12 +87,130 @@ section[id] {
     rgba(82, 222, 197, 0.12),
     transparent 70%
   );
-  transition: opacity 300ms ease;
+  transition: opacity var(--motion-standard) var(--ease-out-expo);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .group:hover .spotlight {
     opacity: 1;
+  }
+}
+
+/*
+ * Ambient budget: decorative infinite CSS loops (marked .ambient-loop) pause
+ * when their section is offscreen or the tab is hidden. Functional loops such
+ * as loading spinners are not marked and are unaffected.
+ */
+[data-ambient-paused='true'] .ambient-loop {
+  animation-play-state: paused;
+}
+
+/* Hero aurora blobs + subtle pointer parallax (CSS transforms only) */
+.hero-aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-aurora-blob--a {
+  top: -18%;
+  right: -8%;
+  width: clamp(340px, 44vw, 620px);
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle at 35% 35%,
+    rgba(82, 222, 197, 0.42),
+    rgba(53, 201, 177, 0.14) 45%,
+    transparent 72%
+  );
+  opacity: 0.55;
+  animation: heroAuroraA 18s var(--ease-in-out-soft) infinite alternate;
+}
+
+.hero-aurora-blob--b {
+  bottom: -22%;
+  left: -10%;
+  width: clamp(300px, 38vw, 540px);
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle at 60% 40%,
+    rgba(53, 201, 177, 0.3),
+    rgba(24, 126, 113, 0.1) 48%,
+    transparent 72%
+  );
+  opacity: 0.5;
+  animation: heroAuroraB 22s var(--ease-in-out-soft) infinite alternate;
+}
+
+.hero-parallax {
+  translate: calc(var(--hero-px, 0) * var(--hero-parallax-x, 12px))
+    calc(var(--hero-py, 0) * var(--hero-parallax-y, 10px));
+  transition: translate var(--motion-micro) var(--ease-out-expo);
+}
+
+.hero-parallax--far {
+  --hero-parallax-x: 22px;
+  --hero-parallax-y: 14px;
+}
+
+.hero-parallax--near {
+  --hero-parallax-x: -14px;
+  --hero-parallax-y: -10px;
+}
+
+.hero-parallax--portrait {
+  --hero-parallax-x: 6px;
+  --hero-parallax-y: 4px;
+}
+
+@keyframes heroAuroraA {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-7%, 6%, 0) scale(1.1);
+  }
+}
+
+@keyframes heroAuroraB {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(8%, -5%, 0) scale(1.08);
+  }
+}
+
+/* Hero orbiting portrait badges (badges counter-rotate to stay upright) */
+.hero-orbit {
+  animation: heroOrbit 32s linear infinite;
+}
+
+.hero-orbit-badge {
+  animation: heroOrbitReverse 32s linear infinite;
+}
+
+.hero-orbit-badge--react {
+  top: 12%;
+  right: 3%;
+}
+
+.hero-orbit-badge--ai {
+  bottom: 12%;
+  left: 3%;
+}
+
+@keyframes heroOrbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes heroOrbitReverse {
+  to {
+    transform: rotate(-360deg);
   }
 }
 
@@ -85,15 +230,62 @@ section[id] {
   100% { transform: translateY(0); opacity: 1; }
 }
 
-/* Reduced motion: keep scroll-reveal content visible and static */
+/* Section heading accent line draws in with the AOS reveal */
+.section-heading::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 3px;
+  margin-top: 0.85rem;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--color-brand), rgba(82, 222, 197, 0.18));
+  transform: scaleX(1);
+  transform-origin: left center;
+  transition: transform var(--motion-reveal) var(--ease-out-expo) 140ms;
+}
+
+.section-heading--center::after {
+  margin-left: auto;
+  margin-right: auto;
+  transform-origin: center;
+}
+
+[data-aos] .section-heading::after {
+  transform: scaleX(0);
+}
+
+[data-aos].aos-animate .section-heading::after {
+  transform: scaleX(1);
+}
+
+/* Reduced motion: static content, no ambient loops or smooth scrolling */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
   [data-aos] {
     opacity: 1 !important;
     transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .section-heading::after {
+    transform: scaleX(1) !important;
     transition: none !important;
   }
 
   .spotlight {
     display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
   }
 }

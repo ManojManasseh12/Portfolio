@@ -7,15 +7,12 @@ export const personalInfo = {
   name: "Manoj R",
   firstName: "Manoj",
   brandName: "Manoj R",
-  title: "Software Developer",
+  title: "Software Developer | AI Engineer (Generative AI)",
   location: "Chennai, Tamil Nadu, India",
   phone: "+91 7358030508",
   emails: {
     primary: "manojithesh1205@gmail.com",
-    secondary: "manojithesh1205@gmail.com",
   },
-  summary:
-    "Software Developer with professional experience building React.js applications and integrating REST APIs, alongside practical exposure to AI/ML and Generative AI. Currently learning LLMs, RAG, prompt engineering and LangChain through a Generative AI internship, and developing API Fix, an AI-powered API error analysis application using document retrieval and LLM-generated troubleshooting suggestions.",
   resumeUrl: "/Manoj_R_Resume.pdf",
 };
 
@@ -27,20 +24,20 @@ export const socialLinks = {
 export const heroContent = {
   greeting: "Hi, I'm Manoj",
   titleHighlight: "Software Developer",
-  titlePhrases: ["Software Developer", "React.js Developer", "Gen AI Builder"],
+  titlePhrases: ["Software Developer", "Gen AI Engineer", "React.js Developer"],
   subtitle:
-    "Building React.js applications, REST API integrations and AI-powered tools — currently exploring LLMs, RAG and LangChain through a Generative AI internship.",
+    "Building React.js apps and AI tools like Cuewise and API Fix — currently a Generative AI intern working with LLMs, RAG, LangGraph and agent automation.",
   ctaPrimary: { text: "View My Work", href: "#projects" },
   ctaSecondary: {
     text: "Contact Me",
     href: "#contact",
   },
-  ctaResume: { text: "Download Resume", href: "/Manoj_R_Resume.pdf" },
+  ctaResume: { text: "Download Resume", href: personalInfo.resumeUrl },
 };
 
 export const aboutContent = {
   heading: "Hello!",
-  bio: `Hi, my name is <span class="text-red-400 text-xl font-black mx-1 tracking-wide uppercase">Manoj R</span>, a Software Developer based in Chennai. I build React.js applications and integrate REST APIs for CRM/ERP workflows — role-based interfaces, reusable components, and KPI/analytics dashboards. Alongside that, I'm building practical AI/ML and Generative AI skills — learning LLMs, RAG, prompt engineering and LangChain, and developing API Fix, an AI-powered app that analyzes API errors with document retrieval and LLM-generated troubleshooting suggestions. I hold a B.Tech in Computer Science Engineering (2020–2024) and enjoy debugging, troubleshooting, and turning business workflows into clean, usable interfaces.`,
+  bio: `Hi, I'm <span class="text-brand-400 text-xl font-black ml-1 tracking-wide uppercase">Manoj R</span>, a Software Developer and AI Engineer based in Chennai. I build React.js applications and REST API integrations for CRM/ERP workflows — role-based interfaces, reusable components and KPI dashboards — alongside AI tools like Cuewise (adaptive AI interview simulator) and API Fix (RAG-powered API error analysis). Currently a Generative AI Intern at Dr. Reddy's Foundation, working with LLMs, RAG, LangGraph and agent automation. I hold a B.Tech in Computer Science Engineering (2020–2024).`,
   techIcons: [
     { name: "React", icon: "react/react-original" },
     { name: "JavaScript", icon: "javascript/javascript-original" },
@@ -54,12 +51,10 @@ export const aboutContent = {
     { name: "Supabase", icon: "https://cdn.simpleicons.org/supabase/3FCF8E" },
   ],
   highlights: [
-    "▸ Generative AI Intern at Dr. Reddy's Foundation (Oct 2026 – Present)",
-    "▸ Software Developer at GLDIGI Solutions (Jan – Sep 2026)",
-    "▸ Building API Fix — AI-powered API error analysis (RAG + LLM)",
-    "▸ React.js + REST API integration for CRM/ERP workflows",
-    "▸ AI/ML exposure — Driver Drowsiness Detection (Pantech.AI)",
-    "▸ B.Tech CSE — 85% (2020–2024) · AWS Restart trained",
+    "React.js frontends, REST API integrations and role-based CRM/ERP workflows",
+    "AI tools: Cuewise (interview simulator) and API Fix (RAG troubleshooting)",
+    "Generative AI internship: LLMs, RAG, LangGraph, n8n and Make",
+    "B.Tech CSE (2020–2024) · AWS re/Start trained",
   ],
 };
 
@@ -67,7 +62,7 @@ export const skillsContent = {
   badge: "My Process",
   heading: "Here's how I turn ideas into robust web applications",
   description:
-    "I combine an understanding of business workflows with hands-on React.js and API integration to build dependable interfaces.",
+    "I combine business workflow understanding with React.js, API integration and AI engineering to build dependable interfaces and intelligent tools.",
   cards: [
     {
       number: "01",
@@ -102,6 +97,16 @@ export const technicalSkills = {
         { name: "Retrieval-Augmented Generation (RAG)" },
         { name: "Prompt Engineering" },
         { name: "LangChain" },
+        { name: "MCP (Model Context Protocol)" },
+      ],
+    },
+    {
+      title: "Automation & Agents",
+      skills: [
+        { name: "Make" },
+        { name: "n8n" },
+        { name: "LangGraph" },
+        { name: "LangSmith" },
       ],
     },
     {
@@ -123,16 +128,6 @@ export const technicalSkills = {
       ],
     },
     {
-      title: "Frontend",
-      skills: [
-        { name: "React.js" },
-        { name: "JavaScript (ES6+)" },
-        { name: "HTML5" },
-        { name: "CSS3" },
-        { name: "Tailwind CSS" },
-      ],
-    },
-    {
       title: "Databases",
       skills: [
         { name: "PostgreSQL" },
@@ -143,13 +138,29 @@ export const technicalSkills = {
       ],
     },
     {
-      title: "Tools, Cloud & Automation",
+      title: "Frontend",
       skills: [
-        { name: "n8n" },
-        { name: "Make" },
+        { name: "React.js" },
+        { name: "Next.js" },
+        { name: "JavaScript (ES6+)" },
+        { name: "HTML5" },
+        { name: "CSS3" },
+        { name: "Tailwind CSS" },
+      ],
+    },
+    {
+      title: "AI-Assisted Development",
+      skills: [
+        { name: "GitHub Copilot" },
+        { name: "Claude" },
+      ],
+    },
+    {
+      title: "Tools & Cloud",
+      skills: [
         { name: "Git" },
         { name: "GitHub" },
-        { name: "AWS Fundamentals" },
+        { name: "AWS (EC2, VPC, Subnets, S3)" },
         { name: "Linux Basics" },
       ],
     },
@@ -171,43 +182,43 @@ export const expertise = {
   badge: "What I Do",
   heading: "Building products for real business workflows — and AI tools that help solve them",
   description:
-    "From CRM/ERP modules and analytics dashboards to RAG-powered AI applications — React.js frontends, REST APIs and LLM pipelines, built to be reliable and role-aware.",
+    "From CRM/ERP modules and analytics dashboards to RAG-powered AI applications and agentic interview tools — React.js frontends, REST APIs and LLM pipelines, built to be reliable and role-aware.",
   categories: [
     {
       title: "Frontend Development",
-      description: "React.js, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Bootstrap and React Router for responsive, component-driven UIs.",
-      stats: "React.js",
-      icon: "⚛️",
+      description: "React.js, Next.js, JavaScript (ES6+), HTML5, CSS3 and Tailwind CSS for responsive, component-driven UIs.",
+      stats: "React.js · Next.js",
+      icon: "code",
     },
     {
       title: "REST API Integration",
       description: "Connecting frontends to backend services with Axios — handling loading states, errors, CRUD operations and UI updates.",
       stats: "Axios · REST",
-      icon: "🔌",
+      icon: "api",
     },
     {
       title: "Generative AI & RAG",
-      description: "LLMs, Retrieval-Augmented Generation, prompt engineering and LangChain — building API Fix, which retrieves technical docs and generates contextual API troubleshooting suggestions.",
-      stats: "LLM · RAG",
-      icon: "🤖",
+      description: "LLMs, Retrieval-Augmented Generation, prompt engineering, LangChain and LangGraph — building API Fix for contextual troubleshooting and Cuewise, an adaptive AI interview simulator.",
+      stats: "LLM · RAG · Agents",
+      icon: "ai",
     },
     {
       title: "CRM / ERP Workflows",
       description: "Modules for leads, deals, properties, accounts, transactions and employee management, plus school ERP modules.",
       stats: "Business Apps",
-      icon: "🏢",
+      icon: "erp",
     },
     {
       title: "Role-Based UI",
       description: "Role-based interfaces and routing for administrator, employee, client and superadmin users.",
       stats: "Access Control",
-      icon: "🔐",
+      icon: "shield",
     },
     {
       title: "Dashboards & Analytics",
       description: "KPI and analytics interfaces, with frontend caching using a JavaScript Map to reduce repeated API calls.",
       stats: "KPI · Performance",
-      icon: "📊",
+      icon: "dashboard",
     },
   ],
 };
@@ -219,12 +230,11 @@ export const internshipsList = [
     type: "Internship",
     duration: "Oct 2026 – Present",
     skills: [
-      "Learning Large Language Models (LLMs), Retrieval-Augmented Generation (RAG) and prompt engineering",
-      "Building hands-on skills with LangChain, embeddings and vector search",
-      "Applying these concepts in API Fix, an AI-powered API troubleshooting application",
-      "Retrieving technical documentation and generating contextual troubleshooting steps with an LLM",
+      "Learning Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), prompt engineering and LangChain",
+      "Learning automation and agent tools including Make, n8n, LangGraph and LangSmith",
+      "Applying these concepts in API Fix — retrieving relevant technical documentation and generating contextual API troubleshooting suggestions",
     ],
-    tech: ["LLMs", "RAG", "LangChain", "Prompt Engineering"],
+    tech: ["LLMs", "RAG", "LangChain", "LangGraph", "LangSmith", "Make", "n8n"],
   },
   {
     organization: "GLDIGI Solutions Private Limited, Chennai",
@@ -232,17 +242,17 @@ export const internshipsList = [
     type: "Experience",
     duration: "Jan 2026 – Sep 2026",
     skills: [
-      "Engineered React.js frontend modules for leads, deals, accounts, transactions, and employee management",
-      "Integrated REST APIs with Axios, implementing robust error handling, loading states, and async pipelines",
-      "Built reusable component systems (tables, dynamic filters, modal forms, dashboards, and role-based navigation)",
-      "Implemented role-based UI and frontend caching (JavaScript Map) for KPI analytics to reduce repeated API requests",
+      "Developed and maintained React.js frontend modules for CRM/ERP workflows including leads, deals, properties, accounts, transactions and employee management",
+      "Integrated REST APIs using Axios, handling loading states, errors and UI updates",
+      "Built reusable tables, search, filters, dropdowns, forms, dashboards and navigation; implemented role-based UI and routing",
+      "Built KPI/analytics interfaces and frontend caching with JavaScript Map to reduce repeated API calls",
     ],
     tech: ["React.js", "JavaScript", "Axios", "REST APIs"],
   },
   {
     organization: "Spiro Prime Tech Services",
     role: "Embedded C Trainee",
-    type: "Training",
+    type: "Trainee",
     duration: "Nov 2025 – Jan 2026",
     skills: [
       "Developed and tested Embedded C firmware on Arduino, ESP32, and ESP8266 microcontrollers",
@@ -259,24 +269,23 @@ export const internshipsList = [
     duration: "Sep 2025 – Nov 2025",
     skills: [
       "Monitored network infrastructure and supported daily operations across Triple Play cable TV and ISP setups",
-      "Assisted with troubleshooting connectivity, routing interruptions, and customer premises equipment (CPE)",
-      "Collaborated with senior engineers on router/switch configurations, client IP provisioning, and line testing",
-      "Documented technical incident logs, escalation workflows, and network diagnostic checklists",
+      "Resolved customer/client problems and raised support tickets in Railwire",
+      "Assisted with connectivity and routing troubleshooting",
+      "Worked with senior engineers on router/switch configurations and client IP provisioning; documented incident logs and escalation workflows",
     ],
     tech: ["Networking", "Triple Play", "ISP", "Troubleshooting"],
   },
   {
     organization: "Tech Mahindra Foundation",
-    role: "AWS re/Start Intern",
+    role: "AWS Intern",
     type: "Training",
     duration: "Apr 2025 – Jul 2025",
     skills: [
       "Completed AWS re/Start training with Tech Mahindra Foundation",
-      "Covered cloud fundamentals and core AWS services",
-      "Worked with IAM, cloud security and networking concepts",
+      "Learned core AWS cloud services: EC2, VPC, subnets and S3",
       "Built a foundation in cloud operations and deployment practices",
     ],
-    tech: ["AWS", "Cloud Fundamentals", "IAM", "Security", "Networking"],
+    tech: ["AWS", "EC2", "VPC", "S3", "Cloud Fundamentals"],
   },
   {
     organization: "Pantech Prolabs India Pvt. Ltd. (Pantech.AI)",
@@ -295,13 +304,31 @@ export const internshipsList = [
 
 export const projects = [
   {
-    id: "api-fix",
+    id: "cuewise",
     number: "01",
-    badge: "🤖 Featured Project",
-    title: "API Fix — AI-Powered API Error Analysis",
+    badge: "Featured Project",
+    badgeIcon: "sparkles",
+    title: "Cuewise — Adaptive AI Interview Simulator",
     description:
-      "AI-powered application that analyzes API errors and suggests resolutions. Accepts API endpoint details, error messages and optional code snippets; ingests technical documentation through chunking and embeddings, retrieves relevant context with vector search, and uses an LLM to suggest likely causes and troubleshooting steps.",
+      "AI interview simulator that conducts mock interviews and shows candidates their strengths and gaps after each answer. FastAPI and LangGraph orchestrate Claude API calls with fallback LLM providers (Groq, Gemini, Mistral, NVIDIA); Supabase handles authentication and Postgres storage. The Next.js frontend is deployed on Cloudflare Workers and the backend on Render, with n8n workflows for candidate invites and completion.",
+    techTags: ["Python", "FastAPI", "LangGraph", "Claude API", "Next.js", "Supabase", "n8n"],
+    categories: ["AI / ML", "Web"],
+    links: {
+      github: null,
+      demo: "https://cuewise.manoj-builds.workers.dev",
+    },
+    isFlagship: true,
+  },
+  {
+    id: "api-fix",
+    number: "02",
+    badge: "Featured Project",
+    badgeIcon: "sparkles",
+    title: "API Fix — AI-Powered API Error Analysis & Resolution",
+    description:
+      "AI-powered workflow that accepts API endpoint details, error messages and optional code snippets. It processes technical documentation through ingestion, chunking and embeddings, retrieves relevant context with vector search, and uses an LLM to suggest likely causes and troubleshooting steps.",
     techTags: ["Python", "FastAPI", "LLM", "RAG", "LangChain", "Embeddings", "Vector Search", "PostgreSQL", "Supabase"],
+    categories: ["AI / ML", "Web"],
     links: {
       github: null,
       demo: "https://9855525f.apifix-project.pages.dev/",
@@ -310,13 +337,15 @@ export const projects = [
   },
   {
     id: "glfunnel",
-    number: "02",
-    badge: "💼 Professional Work",
+    number: "03",
+    badge: "Professional Work",
+    badgeIcon: "briefcase",
     title: "GLFunnel",
     description:
       "CRM/ERP frontend modules integrated with backend data and business logic — covering leads, deals, properties, accounts, transactions and employee management with role-based access.",
     note: "Built at my previous workplace — the codebase is client-owned, so there is no public repo or demo to share.",
     techTags: ["React.js", "Axios", "REST APIs", "CRM/ERP", "Role-Based UI"],
+    categories: ["Web", "ERP"],
     links: {
       github: null,
       demo: null,
@@ -325,13 +354,15 @@ export const projects = [
   },
   {
     id: "vidhaigal-school-erp",
-    number: "03",
-    badge: "💼 Professional Work",
+    number: "04",
+    badge: "Professional Work",
+    badgeIcon: "briefcase",
     title: "Vidhaigal School ERP",
     description:
       "School ERP frontend covering student, staff, academic, operations and finance modules, connected to backend services through REST APIs.",
     note: "Built at my previous workplace — the codebase is client-owned, so there is no public repo or demo to share.",
     techTags: ["React.js", "REST APIs", "ERP"],
+    categories: ["Web", "ERP"],
     links: {
       github: null,
       demo: null,
@@ -340,12 +371,13 @@ export const projects = [
   },
   {
     id: "driver-drowsiness-detection",
-    number: "04",
+    number: "05",
     badge: null,
     title: "Driver Drowsiness Detection",
     description:
       "Computer-vision-based monitoring system to identify visual signs of driver drowsiness, built with the development team during the Pantech AI/ML internship.",
     techTags: ["AI/ML", "Computer Vision", "Python"],
+    categories: ["AI / ML"],
     links: {
       github: null,
       demo: null,
@@ -354,12 +386,13 @@ export const projects = [
   },
   {
     id: "airlines-reservation",
-    number: "05",
+    number: "06",
     badge: null,
     title: "Airlines Reservation System",
     description:
       "Airline inventory management system covering schedules, fares, reservations and tickets.",
     techTags: ["Java", "MySQL"],
+    categories: ["Java"],
     links: {
       github: null,
       demo: null,
@@ -368,12 +401,13 @@ export const projects = [
   },
   {
     id: "ml-transaction-alert",
-    number: "06",
+    number: "07",
     badge: null,
     title: "ML-Based User Transaction Alert",
     description:
       "Transaction-monitoring and alerting system focused on security and transparency.",
     techTags: ["Machine Learning", "Cybersecurity"],
+    categories: ["AI / ML"],
     links: {
       github: null,
       demo: null,
@@ -387,22 +421,22 @@ export const certificates = {
     {
       name: "Automation with Generative AI",
       issuer: "CFRSI, Dr. Reddy's Foundation · Oct 2026 – Present",
-      icon: "🤖",
+      icon: "ai",
     },
     {
       name: "AWS Restart",
       issuer: "Tech Mahindra Foundation · Apr – Jul 2025",
-      icon: "☁️",
+      icon: "cloud",
     },
     {
       name: "Java Full Stack",
       issuer: "Besant Technologies · 2024",
-      icon: "☕",
+      icon: "code",
     },
     {
       name: "Master Diploma in Software Engineering",
       issuer: "Anjali Education · 2020 – 2021",
-      icon: "🎓",
+      icon: "graduation",
     },
   ],
   // Optional: set a link (e.g. Google Drive folder) to show a "View All Certificates" button
@@ -412,19 +446,9 @@ export const certificates = {
 export const education = {
   degree: "B.Tech in Computer Science Engineering",
   institution: "Bharath Institute of Higher Education and Research",
-  score: "85%",
+  score: "80%",
   graduation: "2024 (2020 – 2024)",
   languages: ["English", "Tamil", "Marathi"],
-};
-
-export const footerContent = {
-  taglines: [
-    "Generative AI · LLMs · RAG · LangChain",
-    "React.js · REST APIs · Tailwind CSS · FastAPI",
-    "CRM/ERP Workflows & Dashboards",
-  ],
-  credential: "B.Tech CSE · AWS Restart Trained",
-  copyright: `© ${new Date().getFullYear()} Manoj R | Built with React`,
 };
 
 export const emailjsConfig = {

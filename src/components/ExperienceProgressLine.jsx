@@ -1,5 +1,6 @@
 import { motion, useScroll, useSpring } from 'framer-motion';
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
+import { SPRING_SCROLL } from '../utils/motion';
 
 /**
  * Decorative teal progress line for the Experience card grid.
@@ -18,11 +19,7 @@ const ExperienceProgressLine = ({ targetRef }) => {
     offset: ['start 85%', 'end 90%'],
   });
 
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 60,
-    damping: 20,
-    restDelta: 0.001,
-  });
+  const progress = useSpring(scrollYProgress, SPRING_SCROLL);
 
   const horizontalStyle = { scaleX: prefersReducedMotion ? 1 : progress };
   const verticalStyle = { scaleY: prefersReducedMotion ? 1 : progress };
@@ -36,7 +33,7 @@ const ExperienceProgressLine = ({ targetRef }) => {
       >
         <motion.div
           style={horizontalStyle}
-          className="h-full w-full origin-left rounded-full bg-[#52dec5] shadow-[0_0_12px_rgba(82,222,197,0.55)]"
+          className="h-full w-full origin-left rounded-full bg-brand shadow-[0_0_12px_rgba(82,222,197,0.55)]"
         />
       </div>
 
@@ -47,7 +44,7 @@ const ExperienceProgressLine = ({ targetRef }) => {
       >
         <motion.div
           style={verticalStyle}
-          className="h-full w-full origin-top rounded-full bg-[#52dec5] shadow-[0_0_10px_rgba(82,222,197,0.55)]"
+          className="h-full w-full origin-top rounded-full bg-brand shadow-[0_0_10px_rgba(82,222,197,0.55)]"
         />
       </div>
     </>

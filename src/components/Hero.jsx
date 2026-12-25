@@ -1,6 +1,5 @@
 import { useRef, useEffect, useState } from 'react';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
+import { motion } from 'framer-motion';
 
 // Optional: drop a video at src/assets/hero/hero.mp4 to enable the background reel.
 const heroVideos = import.meta.glob('../assets/hero/hero.mp4', { eager: true, import: 'default' });
@@ -9,6 +8,10 @@ const heroPhotos = import.meta.glob('../assets/about/avatar-formal.{png,jpg,jpeg
 const heroPhoto = Object.values(heroPhotos)[0];
 import { heroContent, personalInfo, socialLinks } from '../data/portfolioData';
 import Typewriter from './Typewriter';
+import { scrollToSection } from '../utils/scroll';
+import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
+import useMagnetic from '../hooks/useMagnetic';
+import { DURATION, EASE_OUT_EXPO } from '../utils/motion';
 
 const titlePhrases =
   heroContent.titlePhrases?.length > 0
@@ -16,35 +19,102 @@ const titlePhrases =
     : [heroContent.titleHighlight];
 
 const Hero = ({ ready = true }) => {
+  const sectionRef = useRef(null);
   const videoRef = useRef(null);
+  const primaryCtaRef = useRef(null);
+  const secondaryCtaRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted] = useState(false);
+  const prefersReducedMotion = usePrefersReducedMotion();
 
+  useMagnetic(primaryCtaRef);
+  useMagnetic(secondaryCtaRef);
+
+  // Pause decorative CSS loops while the hero is offscreen or the tab is hidden.
   useEffect(() => {
-    // Wait until the preloader has finished exiting so the entrance
-    // animations aren't played while hidden behind it.
-    if (!ready) return undefined;
+    const section = sectionRef.current;
+    if (!section) return undefined;
 
-    AOS.init({
-      duration: 1000,
-      once: true,
-      easing: 'ease-out'
-    });
-    // AOS only reveals elements on scroll events and caches positions at init,
-    // so after a reload-at-position some in-view elements can stay invisible.
-    // This observer guarantees anything that enters the viewport animates in.
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('aos-animate');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('[data-aos]').forEach((el) => revealObserver.observe(el));
-    // Video does NOT autoplay anymore
-    return () => revealObserver.disconnect();
-  }, [ready]);
+    let inView = true;
+    const syncPausedState = () => {
+      const paused = !inView || document.hidden;
+      if (paused) {
+        section.setAttribute('data-ambient-paused', 'true');
+      } else {
+        section.removeAttribute('data-ambient-paused');
+      }
+    };
+
+    let observer;
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        (entries) => {
+          inView = entries[0]?.isIntersecting ?? true;
+          syncPausedState();
+        },
+        { threshold: 0 }
+      );
+      observer.observe(section);
+    }
+
+    document.addEventListener('visibilitychange', syncPausedState);
+    syncPausedState();
+
+    return () => {
+      observer?.disconnect();
+      document.removeEventListener('visibilitychange', syncPausedState);
+    };
+  }, []);
+
+  // Subtle pointer parallax for the aurora and portrait (fine pointers only).
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || prefersReducedMotion || typeof window.matchMedia !== 'function') {
+      return undefined;
+    }
+
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    if (!finePointer.matches) return undefined;
+
+    let frameId = null;
+    let targetX = 0;
+    let targetY = 0;
+
+    const apply = () => {
+      frameId = null;
+      section.style.setProperty('--hero-px', targetX.toFixed(3));
+      section.style.setProperty('--hero-py', targetY.toFixed(3));
+    };
+
+    const schedule = () => {
+      if (frameId === null) frameId = window.requestAnimationFrame(apply);
+    };
+
+    const handlePointerMove = (event) => {
+      const rect = section.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+      targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+      schedule();
+    };
+
+    const handlePointerLeave = () => {
+      targetX = 0;
+      targetY = 0;
+      schedule();
+    };
+
+    section.addEventListener('pointermove', handlePointerMove, { passive: true });
+    section.addEventListener('pointerleave', handlePointerLeave, { passive: true });
+
+    return () => {
+      section.removeEventListener('pointermove', handlePointerMove);
+      section.removeEventListener('pointerleave', handlePointerLeave);
+      if (frameId !== null) window.cancelAnimationFrame(frameId);
+      section.style.removeProperty('--hero-px');
+      section.style.removeProperty('--hero-py');
+    };
+  }, [prefersReducedMotion]);
 
   const toggleVideo = (e) => {
     e.stopPropagation();
@@ -60,7 +130,7 @@ const Hero = ({ ready = true }) => {
   };
 
   return (
-    <section id="hero" className="relative w-full h-screen overflow-hidden bg-[#0b1220]">
+    <section ref={sectionRef} id="hero" className="relative w-full h-dvh overflow-hidden bg-navy">
       {/* Background: optional video, otherwise a dark gradient */}
       {heroVideo ? (
         <video
@@ -74,7 +144,13 @@ const Hero = ({ ready = true }) => {
           <source src={heroVideo} type="video/mp4" />
         </video>
       ) : (
-        <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_75%_30%,rgba(82,222,197,0.22),transparent_55%),radial-gradient(circle_at_10%_90%,rgba(82,222,197,0.10),transparent_50%)]" />
+        <>
+          <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_75%_30%,rgba(82,222,197,0.18),transparent_55%),radial-gradient(circle_at_10%_90%,rgba(82,222,197,0.08),transparent_50%)]" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+            <div className="hero-aurora-blob hero-aurora-blob--a hero-parallax hero-parallax--far ambient-loop" />
+            <div className="hero-aurora-blob hero-aurora-blob--b hero-parallax hero-parallax--near ambient-loop" />
+          </div>
+        </>
       )}
 
       {/* Left Floating Social Bar for Large Screens */}
@@ -132,7 +208,7 @@ const Hero = ({ ready = true }) => {
             </span>
             <span aria-hidden="true">
               {heroContent.greeting}, <br />{' '}
-              <span className="text-[#52dec5]">
+              <span className="text-brand">
                 <Typewriter phrases={titlePhrases} ready={ready} />
               </span>
             </span>
@@ -154,19 +230,21 @@ const Hero = ({ ready = true }) => {
             className="flex flex-row flex-wrap items-center gap-3 w-full"
           >
             {/* Primary Button */}
-            <a 
+            <a
+              ref={primaryCtaRef}
               href={heroContent.ctaPrimary.href}
-              onClick={(e) => { e.preventDefault(); document.querySelector(heroContent.ctaPrimary.href)?.scrollIntoView({ behavior: 'smooth' }); }}
-              className="px-4 py-2 md:px-6 md:py-2 text-xs md:text-base rounded-full bg-white text-black font-semibold hover:bg-gray-200 transition-all duration-300 transform hover:scale-105 shadow-md cursor-pointer"
+              onClick={(e) => { e.preventDefault(); scrollToSection(heroContent.ctaPrimary.href); }}
+              className="px-4 py-2 md:px-6 md:py-2 text-xs md:text-base rounded-full bg-white text-black font-semibold hover:bg-gray-200 transition-all duration-[var(--motion-standard)] ease-out-expo transform hover:scale-105 active:scale-95 shadow-md cursor-pointer"
             >
               {heroContent.ctaPrimary.text}
             </a>
             
             {/* Secondary Button - Glassmorphism style */}
-            <a 
+            <a
+              ref={secondaryCtaRef}
               href={heroContent.ctaSecondary.href}
-              onClick={(e) => { e.preventDefault(); document.querySelector(heroContent.ctaSecondary.href)?.scrollIntoView({ behavior: 'smooth' }); }}
-              className="px-4 py-2 md:px-6 md:py-2 text-xs md:text-base rounded-full bg-black/40 border border-white text-white font-semibold hover:bg-black/60 transition-all duration-300 backdrop-blur-md cursor-pointer"
+              onClick={(e) => { e.preventDefault(); scrollToSection(heroContent.ctaSecondary.href); }}
+              className="px-4 py-2 md:px-6 md:py-2 text-xs md:text-base rounded-full bg-black/40 border border-white text-white font-semibold hover:bg-black/60 transition-all duration-[var(--motion-standard)] ease-out-expo backdrop-blur-md active:scale-95 cursor-pointer"
             >
               {heroContent.ctaSecondary.text}
             </a>
@@ -175,7 +253,7 @@ const Hero = ({ ready = true }) => {
             <a 
               href={heroContent.ctaResume.href}
               download
-              className="px-4 py-2 md:px-6 md:py-2 text-xs md:text-base rounded-full bg-transparent border border-white/50 text-white font-semibold hover:bg-white hover:text-black transition-all duration-300 backdrop-blur-md flex items-center gap-2"
+              className="px-4 py-2 md:px-6 md:py-2 text-xs md:text-base rounded-full bg-transparent border border-white/50 text-white font-semibold hover:bg-white hover:text-black transition-all duration-[var(--motion-standard)] ease-out-expo backdrop-blur-md active:scale-95 flex items-center gap-2"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -187,14 +265,36 @@ const Hero = ({ ready = true }) => {
 
         {/* Right Side: Portrait */}
         {!heroVideo && heroPhoto && (
-          <div data-aos="zoom-in" data-aos-delay="400" className="relative animate-float hidden md:block">
-            <div className="absolute -inset-4 rounded-full bg-[#52dec5]/20 blur-2xl animate-pulse" />
-            <div className="absolute -inset-2 rounded-full border-2 border-dashed border-[#52dec5]/70 animate-[spin_30s_linear_infinite]" />
-            <img
-              src={heroPhoto}
-              alt={personalInfo.name}
-              className="relative w-56 h-56 lg:w-72 lg:h-72 rounded-full object-cover object-top border-4 border-white/90 shadow-[0_20px_60px_rgba(82,222,197,0.20)]"
-            />
+          <div data-aos="zoom-in" data-aos-delay="400" className="relative hidden md:block shrink-0">
+            <div className="relative animate-float ambient-loop">
+              <div className="absolute -inset-4 rounded-full bg-brand/20 blur-2xl" />
+              <div className="hero-orbit ambient-loop absolute -inset-2 z-10 rounded-full border-2 border-dashed border-brand/70">
+                <motion.span
+                  initial={prefersReducedMotion ? false : { opacity: 0 }}
+                  animate={ready || prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
+                  transition={prefersReducedMotion ? { duration: 0 } : { duration: DURATION.reveal, delay: 0.75, ease: EASE_OUT_EXPO }}
+                  className="hero-orbit-badge hero-orbit-badge--react ambient-loop absolute z-20 hidden lg:inline-flex items-center gap-1.5 rounded-full border border-brand/30 bg-navy/85 px-2.5 py-1 text-[11px] font-bold tracking-wide text-brand-100 shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-md whitespace-nowrap"
+                >
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand shadow-[0_0_8px_rgba(82,222,197,0.85)]" />
+                  React.js
+                </motion.span>
+                <motion.span
+                  initial={prefersReducedMotion ? false : { opacity: 0 }}
+                  animate={ready || prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
+                  transition={prefersReducedMotion ? { duration: 0 } : { duration: DURATION.reveal, delay: 0.92, ease: EASE_OUT_EXPO }}
+                  className="hero-orbit-badge hero-orbit-badge--ai ambient-loop absolute z-20 hidden lg:inline-flex items-center gap-1.5 rounded-full border border-brand/30 bg-navy/85 px-2.5 py-1 text-[11px] font-bold tracking-wide text-brand-100 shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-md whitespace-nowrap"
+                >
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand shadow-[0_0_8px_rgba(82,222,197,0.85)]" />
+                  Gen AI
+                </motion.span>
+              </div>
+              <img
+                src={heroPhoto}
+                alt={personalInfo.name}
+                decoding="async"
+                className="hero-parallax hero-parallax--portrait relative block max-w-none w-44 h-44 lg:w-72 lg:h-72 rounded-full object-cover object-top border-4 border-white/90 shadow-[0_20px_60px_rgba(82,222,197,0.20)]"
+              />
+            </div>
           </div>
         )}
         {heroVideo && (
@@ -204,7 +304,7 @@ const Hero = ({ ready = true }) => {
           className="mt-8 md:mt-0 flex flex-row md:flex-col items-center gap-2 md:gap-3 cursor-pointer group self-start md:self-auto"
           onClick={toggleVideo}
         >
-          <div className="w-12 h-12 md:w-20 md:h-20 rounded-full border border-white/30 bg-black/20 backdrop-blur-md flex justify-center items-center group-hover:scale-110 group-hover:bg-[#52dec5] transition-all duration-500 shadow-[0_0_30px_rgba(255,255,255,0.1)] group-hover:shadow-[0_0_40px_rgba(82,222,197,0.25)]">
+          <div className="w-12 h-12 md:w-20 md:h-20 rounded-full border border-white/30 bg-black/20 backdrop-blur-md flex justify-center items-center group-hover:scale-110 group-hover:bg-brand transition-all duration-500 shadow-[0_0_30px_rgba(255,255,255,0.1)] group-hover:shadow-[0_0_40px_rgba(82,222,197,0.25)]">
             {!isPlaying || isMuted ? (
               // Play Icon
               <svg className="w-5 h-5 md:w-8 md:h-8 text-white ml-0.5 md:ml-1" fill="currentColor" viewBox="0 0 24 24">
@@ -217,7 +317,7 @@ const Hero = ({ ready = true }) => {
               </svg>
             )}
           </div>
-          <span className="text-white text-[10px] md:text-xs font-bold tracking-widest uppercase opacity-70 group-hover:opacity-100 transition-opacity">
+          <span className="text-white text-[11px] md:text-xs font-bold tracking-widest uppercase opacity-70 group-hover:opacity-100 transition-opacity">
             {!isPlaying || isMuted ? "Play Reel" : "Pause"}
           </span>
         </div>
@@ -228,15 +328,15 @@ const Hero = ({ ready = true }) => {
       <div 
         data-aos="fade-up"
         data-aos-delay="800"
-        className="hidden md:block absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20"
+        className="absolute bottom-6 md:bottom-8 left-1/2 transform -translate-x-1/2 z-20"
       >
         <a 
           href="#about"
-          onClick={(e) => { e.preventDefault(); document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth' }); }}
-          className="flex flex-col items-center gap-1 text-white/50 hover:text-white transition-colors duration-300 animate-bounce cursor-pointer group"
+          onClick={(e) => { e.preventDefault(); scrollToSection('#about'); }}
+          className="flex flex-col items-center gap-1 text-white/65 hover:text-white transition-colors duration-[var(--motion-standard)] animate-bounce ambient-loop cursor-pointer group"
           aria-label="Scroll down to About section"
         >
-          <span className="text-[10px] uppercase tracking-widest font-mono text-white/40 group-hover:text-white/80">Scroll</span>
+          <span className="text-[11px] uppercase tracking-widest font-mono text-white/60 group-hover:text-white/80">Scroll</span>
           <svg 
             className="w-5 h-5 text-white/70 group-hover:text-white transition-colors" 
             fill="none" 

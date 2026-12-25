@@ -2,14 +2,24 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 import { personalInfo } from '../data/portfolioData';
+import { EASE_IN_OUT_SOFT, revealContainer, revealItem } from '../utils/motion';
 
-const HOLD_MS = 550;
+const HOLD_MS = 900;
 const EXIT_DURATION = 0.45;
+
+const domain = `${personalInfo.firstName?.toLowerCase() || 'manoj'}.dev`;
+
+const BOOT_LINES = [
+  `> boot ${domain}`,
+  '> load modules ... ok',
+  '> hydrate experience ... ok',
+  '> ready',
+];
 
 const BlinkingCursor = () => (
   <motion.span
     aria-hidden="true"
-    className="inline-block w-[0.55ch] h-[1.05em] ml-1 align-[-0.15em] bg-[#52dec5]"
+    className="inline-block w-[0.55ch] h-[1.05em] ml-1 align-[-0.15em] bg-brand"
     animate={{ opacity: [1, 1, 0, 0] }}
     transition={{ duration: 1, times: [0, 0.5, 0.5, 1], repeat: Infinity, ease: 'linear' }}
   />
@@ -32,32 +42,39 @@ const Preloader = ({ onFinish }) => {
 
   if (prefersReducedMotion) return null;
 
-  const domain = `${personalInfo.firstName?.toLowerCase() || 'manoj'}.dev`;
-
   return (
     <AnimatePresence onExitComplete={() => onFinish?.()}>
       {isVisible && (
         <motion.div
           key="preloader"
+          data-preloader=""
           role="status"
           aria-live="polite"
           initial={{ y: 0 }}
           exit={{ y: '-100%' }}
-          transition={{ duration: EXIT_DURATION, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 w-full h-screen bg-[#0b1220] z-[100000] flex items-center justify-center"
+          transition={{ duration: EXIT_DURATION, ease: EASE_IN_OUT_SOFT }}
+          className="fixed inset-0 w-full h-screen bg-navy z-[100000] flex items-center justify-center"
         >
-          <div className="font-mono text-sm md:text-base leading-relaxed tracking-tight text-left px-6 select-none">
-            <p className="text-white/60">&gt; loading {domain}</p>
-            <motion.p
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25, delay: 0.25, ease: 'easeOut' }}
-              className="text-[#52dec5]"
-            >
-              &gt; ready
-              <BlinkingCursor />
-            </motion.p>
-          </div>
+          <motion.div
+            variants={revealContainer(0.14, 0.05)}
+            initial="hidden"
+            animate="visible"
+            className="font-mono text-[13px] sm:text-sm md:text-base leading-relaxed tracking-tight text-left px-6 select-none"
+          >
+            {BOOT_LINES.map((line, index) => {
+              const isLast = index === BOOT_LINES.length - 1;
+              return (
+                <motion.p
+                  key={line}
+                  variants={revealItem}
+                  className={isLast ? 'text-brand' : 'text-white/55'}
+                >
+                  {line}
+                  {isLast && <BlinkingCursor />}
+                </motion.p>
+              );
+            })}
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>

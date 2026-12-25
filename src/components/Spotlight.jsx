@@ -5,8 +5,8 @@ const FINE_POINTER_QUERY = '(hover: hover) and (pointer: fine)';
 
 /**
  * Soft teal glow that follows the pointer inside the nearest `.group` card.
- * Position is written to CSS custom properties via requestAnimationFrame,
- * so pointer movement never triggers a React re-render.
+ * Pointer coordinates and the card rect are read once per animation frame and
+ * written to CSS custom properties, so pointer movement never re-renders.
  */
 const Spotlight = () => {
   const overlayRef = useRef(null);
@@ -21,19 +21,19 @@ const Spotlight = () => {
 
     const finePointerQuery = window.matchMedia(FINE_POINTER_QUERY);
     let frameId = null;
-    let pendingX = 0;
-    let pendingY = 0;
+    let pendingClientX = 0;
+    let pendingClientY = 0;
 
     const applyPosition = () => {
       frameId = null;
-      overlay.style.setProperty('--spotlight-x', `${pendingX}px`);
-      overlay.style.setProperty('--spotlight-y', `${pendingY}px`);
+      const rect = card.getBoundingClientRect();
+      overlay.style.setProperty('--spotlight-x', `${pendingClientX - rect.left}px`);
+      overlay.style.setProperty('--spotlight-y', `${pendingClientY - rect.top}px`);
     };
 
     const handlePointerMove = (event) => {
-      const rect = card.getBoundingClientRect();
-      pendingX = event.clientX - rect.left;
-      pendingY = event.clientY - rect.top;
+      pendingClientX = event.clientX;
+      pendingClientY = event.clientY;
       if (frameId === null) {
         frameId = window.requestAnimationFrame(applyPosition);
       }

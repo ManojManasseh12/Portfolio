@@ -1,37 +1,32 @@
 import { education } from '../data/portfolioData';
+import SectionHeader from './SectionHeader';
+import CountUp from './CountUp';
 
 const Education = () => {
   return (
-    <section id="education" className="pt-24 pb-32 px-6 md:px-12 w-full relative overflow-hidden font-sans">
-      <div className="absolute top-0 left-0 w-full pointer-events-none z-10 transform -translate-y-[1px] rotate-180">
-        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="w-full h-12 md:h-20 fill-[#0b1220]">
-          <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,119.62,189.5,99.8,242.79,81.82,282.88,63.6,321.39,56.44Z"></path>
-        </svg>
-      </div>
-
+    <section id="education" className="pt-20 pb-24 px-6 md:px-12 w-full relative overflow-hidden font-sans">
       <div className="max-w-6xl mx-auto relative z-20">
-        <div data-aos="fade-up" className="mb-16 text-center">
-          <h2 className="text-4xl md:text-5xl font-black text-white mb-4 tracking-tight uppercase">
-            Education
-          </h2>
-          <p className="text-red-100 text-base md:text-lg font-semibold max-w-lg mx-auto">
-            Academic foundation and achievements that shaped my engineering journey.
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow="Academic Foundation"
+          title="Education"
+          description="Academic foundation and achievements that shaped my engineering journey."
+          align="center"
+          className="mb-12 md:mb-16"
+        />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-7">
           <div data-aos="fade-up" className="bg-black/20 backdrop-blur-md border border-white/10 rounded-3xl p-8">
-            <p className="text-white/60 text-xs font-bold uppercase tracking-widest mb-3">Degree</p>
+            <p className="text-white/70 text-xs font-bold uppercase tracking-widest mb-3">Degree</p>
             <h3 className="text-white text-2xl font-black mb-2">{education.degree}</h3>
-            <p className="text-red-100 font-semibold mb-4">{education.institution}</p>
+            <p className="text-brand-100 font-semibold mb-4">{education.institution}</p>
             <div className="text-white/90 text-sm space-y-2">
-              <p><span className="font-semibold">Score:</span> {education.score}</p>
+              <p><span className="font-semibold">Score:</span> <CountUp value={education.score} /></p>
               <p><span className="font-semibold">Graduation:</span> {education.graduation}</p>
             </div>
           </div>
 
           <div data-aos="fade-up" data-aos-delay="150" className="bg-black/20 backdrop-blur-md border border-white/10 rounded-3xl p-8">
-            <p className="text-white/60 text-xs font-bold uppercase tracking-widest mb-3">Languages</p>
+            <p className="text-white/70 text-xs font-bold uppercase tracking-widest mb-3">Languages</p>
             <ul className="text-white/90 text-sm font-medium space-y-3 list-disc pl-5">
               {education.languages.map((lang) => (
                 <li key={lang}>{lang}</li>

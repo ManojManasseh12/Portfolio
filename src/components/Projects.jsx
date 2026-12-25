@@ -1,4 +1,8 @@
+import { useCallback, useEffect, useState } from 'react';
 import { projects, socialLinks } from '../data/portfolioData';
+import Icon from './Icons';
+import ProjectModal from './ProjectModal';
+import SectionHeader from './SectionHeader';
 import Spotlight from './Spotlight';
 
 // Optional: drop a 16:9 thumbnail at src/assets/projects/<project-id>.(png|jpg|webp)
@@ -20,48 +24,66 @@ const ExternalLinkIcon = () => (
   </svg>
 );
 
-const ProjectCard = ({ project, aosDelay }) => {
+const ProjectCard = ({ project, onOpen }) => {
   const thumbnail = thumbFor(project.id);
-  const hasActions = Boolean(
-    project.links?.github ||
-    project.links?.demo ||
-    project.links?.frontendDemo ||
-    project.links?.backendApi
-  );
   return (
-    <div 
-      data-aos="fade-up"
-      data-aos-delay={aosDelay}
+    <div
+      data-project-card={project.id}
       className={`relative rounded-2xl p-[1px] group overflow-hidden transition-all duration-500 ${
         project.isFlagship 
-          ? 'bg-gradient-to-br from-red-500/50 via-white/10 to-red-500/30 hover:from-red-500 hover:via-red-400/30 hover:to-red-500/60' 
+          ? 'bg-gradient-to-br from-brand-500/50 via-white/10 to-brand-500/30 hover:from-brand-500 hover:via-brand-400/30 hover:to-brand-500/60' 
           : 'bg-white/10 hover:bg-white/20'
       }`}
     >
       <div className={`relative overflow-hidden rounded-2xl p-6 md:p-8 h-full backdrop-blur-md transition-all duration-500 ${
         project.isFlagship 
-          ? 'bg-[#0d1521]/95 group-hover:bg-[#0d1521]/90' 
-          : 'bg-[#101a2b]/90 group-hover:bg-[#101a2b]/80'
+          ? 'bg-surface-deep/95 group-hover:bg-surface-deep/90' 
+          : 'bg-surface-alt/90 group-hover:bg-surface-alt/80'
       }`}>
       <Spotlight />
       <div className="relative z-10 flex flex-col md:flex-row gap-6 md:gap-8 items-start">
 
-        {/* Small thumbnail — right side on desktop, on top on mobile */}
-        {thumbnail && (
+        {/* Thumbnail or code-native project cover — right side on desktop, on top on mobile */}
+        {thumbnail ? (
           <div className="relative overflow-hidden rounded-xl border border-white/10 shadow-lg shrink-0 w-full md:w-56 lg:w-72 md:order-2">
             <img
               src={thumbnail}
               alt={`${project.title} — project thumbnail`}
               loading="lazy"
-              className="w-full aspect-video object-cover transition-transform duration-700 group-hover:scale-105"
+              decoding="async"
+              width={1200}
+              height={675}
+              className="w-full aspect-video object-cover transition-transform duration-[var(--motion-reveal)] ease-out-expo group-hover:scale-105"
             />
+          </div>
+        ) : (
+          <div
+            aria-hidden="true"
+            className="relative flex aspect-video w-full shrink-0 flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-surface-deep p-5 shadow-lg md:order-2 md:w-56 lg:w-72"
+          >
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(82,222,197,0.18),transparent_55%)]" />
+            <div className="relative flex items-center justify-between">
+              <span className="rounded-full border border-brand/30 bg-brand/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-brand-300">
+                Project {project.number}
+              </span>
+              <Icon name="code" className="h-4 w-4 text-brand/80" />
+            </div>
+            <div className="relative">
+              <p className="text-base font-black leading-tight text-white lg:text-lg">
+                {project.title}
+              </p>
+              <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/55">
+                {project.techTags.slice(0, 3).join(' · ')}
+              </p>
+            </div>
           </div>
         )}
 
         <div className="flex-1 min-w-0">
       {/* Badge */}
       {project.badge && (
-        <span className="inline-block text-xs font-bold tracking-widest uppercase text-red-400 bg-red-500/10 px-3 py-1 rounded-full border border-red-500/20 mb-4">
+        <span className="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-brand-400 bg-brand-500/10 px-3 py-1 rounded-full border border-brand-500/20 mb-4">
+          {project.badgeIcon && <Icon name={project.badgeIcon} className="w-3.5 h-3.5" />}
           {project.badge}
         </span>
       )}
@@ -73,16 +95,16 @@ const ProjectCard = ({ project, aosDelay }) => {
       </div>
 
       {/* Description */}
-      <p className="text-white/60 text-sm md:text-base leading-relaxed mb-6 max-w-2xl font-medium">
+      <p className="text-white/70 text-sm md:text-base leading-relaxed mb-6 max-w-2xl font-medium">
         {project.description}
       </p>
 
       {/* Tech Tags */}
-      <div className={`flex flex-wrap gap-2 ${hasActions ? 'mb-8' : ''}`}>
+      <div className="flex flex-wrap gap-2 mb-8">
         {project.techTags.map((tag) => (
           <span 
             key={tag}
-            className="px-3 py-1 text-xs font-bold text-white/70 bg-white/5 rounded-full border border-white/10 hover:bg-red-500/20 hover:border-red-500/30 hover:text-red-300 transition-all duration-300 cursor-default"
+            className="px-3 py-1 text-xs font-bold text-white/70 bg-white/5 rounded-full border border-white/10 hover:bg-brand-500/20 hover:border-brand-500/30 hover:text-brand-300 transition-all duration-300 cursor-default"
           >
             {tag}
           </span>
@@ -91,24 +113,36 @@ const ProjectCard = ({ project, aosDelay }) => {
 
       {/* Private / client-owned note */}
       {project.note && (
-        <div className="flex items-start gap-2 mt-5 text-white/35">
+        <div className="flex items-start gap-2 mt-5 text-white/60">
           <svg className="w-3.5 h-3.5 mt-[3px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>
-          <span className="text-[12px] leading-relaxed max-w-xl">{project.note}</span>
+          <span className="text-xs leading-relaxed max-w-xl">{project.note}</span>
         </div>
       )}
 
       {/* Action Buttons */}
-      {hasActions && (
       <div className="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          onClick={() => onOpen(project)}
+          aria-haspopup="dialog"
+          data-project-details={project.id}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brand-500/30 bg-brand-500/10 text-brand-300 text-sm font-semibold hover:bg-brand hover:text-navy active:scale-95 transition-all duration-[var(--motion-standard)] ease-out-expo"
+        >
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 17L17 7M17 7H9M17 7v8" />
+          </svg>
+          View Details
+        </button>
+
         {/* GitHub */}
         {project.links?.github && (
           <a 
             href={project.links.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white text-sm font-semibold hover:bg-white hover:text-black transition-all duration-300 group/btn"
+            className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white text-sm font-semibold hover:bg-white hover:text-black active:scale-95 transition-all duration-[var(--motion-standard)] ease-out-expo group/btn"
           >
             <GitHubIcon />
             GitHub
@@ -121,7 +155,7 @@ const ProjectCard = ({ project, aosDelay }) => {
             href={project.links.demo}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 bg-[#52dec5] text-[#0b1220] hover:bg-red-400 hover:shadow-[0_0_20px_rgba(82,222,197,0.2)]"
+            className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-[var(--motion-standard)] ease-out-expo active:scale-95 bg-brand text-navy hover:bg-brand-400 hover:shadow-[0_0_20px_rgba(82,222,197,0.2)]"
           >
             <ExternalLinkIcon />
             Live Demo
@@ -134,7 +168,7 @@ const ProjectCard = ({ project, aosDelay }) => {
             href={project.links.frontendDemo}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#52dec5] text-[#0b1220] text-sm font-semibold hover:bg-red-400 hover:shadow-[0_0_20px_rgba(82,222,197,0.2)] transition-all duration-300"
+            className="flex items-center gap-2 px-4 py-2 rounded-full bg-brand text-navy text-sm font-semibold hover:bg-brand-400 hover:shadow-[0_0_20px_rgba(82,222,197,0.2)] active:scale-95 transition-all duration-[var(--motion-standard)] ease-out-expo"
           >
             <ExternalLinkIcon />
             Frontend Demo
@@ -147,14 +181,13 @@ const ProjectCard = ({ project, aosDelay }) => {
             href={project.links.backendApi}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white text-sm font-semibold hover:bg-white/20 transition-all duration-300"
+            className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white text-sm font-semibold hover:bg-white/20 active:scale-95 transition-all duration-[var(--motion-standard)] ease-out-expo"
           >
             <ExternalLinkIcon />
             Backend API
           </a>
         )}
       </div>
-      )}
         </div>
       </div>
     </div>
@@ -163,50 +196,68 @@ const ProjectCard = ({ project, aosDelay }) => {
 };
 
 const Projects = () => {
+  const [activeProject, setActiveProject] = useState(null);
+
+  const openProject = useCallback((project) => setActiveProject(project), []);
+  const closeProject = useCallback(() => setActiveProject(null), []);
+
+  // Command palette project picks open the matching detail modal.
+  useEffect(() => {
+    const handleOpenProject = (event) => {
+      const project = projects.find((item) => item.id === event.detail);
+      if (!project) return;
+      setActiveProject(project);
+    };
+
+    window.addEventListener('portfolio:open-project', handleOpenProject);
+    return () => window.removeEventListener('portfolio:open-project', handleOpenProject);
+  }, []);
+
   return (
-    <section id="projects" className="bg-[#0b1220] pt-24 pb-32 px-6 md:px-12 w-full relative overflow-hidden font-sans bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:80px_80px]">
+    <section id="projects" className="bg-navy pt-20 pb-24 px-6 md:px-12 w-full relative overflow-hidden font-sans bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:80px_80px]">
       <div className="max-w-6xl mx-auto">
         
         {/* Header */}
-        <div data-aos="fade-up" className="mb-16 md:mb-20">
-          <div className="inline-block border border-white/20 rounded-full px-5 py-1.5 text-sm text-white/60 font-bold mb-8 shadow-sm bg-white/5 backdrop-blur-sm">
-            Featured Projects
-          </div>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-[1.1] mb-6 tracking-tight">
-            Work that speaks <br className="hidden md:block" />for itself
-          </h2>
-          <p className="text-white/50 text-base md:text-lg max-w-lg font-medium leading-relaxed">
-            A selection of work spanning React.js frontends, ERP workflows, Java and machine learning.
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow="Featured Projects"
+          title={<>Work that speaks <br className="hidden md:block" />for itself</>}
+          description="A selection of work spanning React.js frontends, CRM/ERP workflows, Generative AI and machine learning."
+          className="mb-10 md:mb-12"
+        />
 
         {/* Project Cards */}
-        <div className="flex flex-col gap-6 md:gap-8">
-          {projects.map((project, index) => (
-            <ProjectCard 
-              key={project.id} 
-              project={project} 
-              aosDelay={String((index + 1) * 100)}
+        <div data-aos="fade-up" className="flex flex-col gap-5 md:gap-7">
+          {projects.map((project) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              onOpen={openProject}
             />
           ))}
         </div>
 
         {/* GitHub CTA */}
-        <div data-aos="fade-up" data-aos-delay="500" className="mt-16 flex justify-center">
+        <div data-aos="fade-up" data-aos-delay="500" className="mt-12 flex justify-center">
           <a
             href={socialLinks.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 px-8 py-4 rounded-full border border-white/20 text-white font-bold text-lg hover:bg-white hover:text-black hover:shadow-[0_0_30px_rgba(255,255,255,0.15)] transition-all duration-500 group"
+            className="flex items-center gap-3 px-8 py-4 rounded-full border border-white/20 text-white font-bold text-lg hover:bg-white hover:text-black active:scale-95 hover:shadow-[0_0_30px_rgba(255,255,255,0.15)] transition-all duration-[var(--motion-standard)] ease-out-expo group"
           >
             <GitHubIcon />
             Explore All My Repositories
-            <svg className="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-5 h-5 transform group-hover:translate-x-1 transition-transform duration-[var(--motion-micro)] ease-out-expo" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
           </a>
         </div>
       </div>
+
+      <ProjectModal
+        project={activeProject}
+        thumbnail={activeProject ? thumbFor(activeProject.id) : null}
+        onClose={closeProject}
+      />
     </section>
   );
 };

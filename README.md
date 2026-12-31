@@ -40,4 +40,4 @@ npm run build      # outputs to /dist — deploy this folder
 npm run preview    # verify the production build locally
 ```
 
-After deploy, update `og:url` in `index.html` with your final domain so LinkedIn/GitHub link previews render perfectly (the preview image lives at `/og-image.png`).
+The social preview metadata in `index.html` uses `https://portfolio-22j.pages.dev/`. Update the domain in `og:url`, `og:image`, and `twitter:image` if you deploy to a different URL. The preview image lives at `/og-image.png`.

@@ -9,8 +9,10 @@ import { DURATION, EASE_OUT_EXPO } from '../utils/motion';
 const SECTION_ITEMS = [
   { id: 'hero', label: 'Home', description: 'Back to the top', keywords: 'start beginning home' },
   { id: 'about', label: 'About', description: 'Background and profile', keywords: 'bio summary experience profile' },
-  { id: 'skills', label: 'Skills', description: 'Technical skills and process', keywords: 'skills process capabilities technologies' },
+  { id: 'skills', label: 'Skills', description: 'Technical skills and tools', keywords: 'skills capabilities technologies stack' },
+  { id: 'process', label: 'Process', description: 'How I build applications', keywords: 'process workflow understand design build refine' },
   { id: 'projects', label: 'Projects', description: 'Featured work and case details', keywords: 'work portfolio projects' },
+  { id: 'expertise', label: 'Expertise', description: 'Areas of technical capability', keywords: 'expertise what i do capabilities services' },
   { id: 'experience', label: 'Experience', description: 'Roles, internships and training', keywords: 'work history jobs internships' },
   { id: 'education', label: 'Education', description: 'Degree and academic score', keywords: 'college degree btech education' },
   { id: 'certifications', label: 'Certifications', description: 'Certificates and courses', keywords: 'certificates courses training' },
@@ -102,7 +104,7 @@ const PalettePanel = ({ inputRef, closeButtonRef, onClose }) => {
       {
         id: 'link-linkedin',
         label: 'LinkedIn',
-        meta: 'linkedin.com/in/manoj-ramesh',
+        meta: 'linkedin.com/in/manoj-ramesh-786188283',
         url: socialLinks.linkedin,
         keywords: 'connect profile linkedin',
       },

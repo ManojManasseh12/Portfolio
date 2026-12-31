@@ -309,7 +309,6 @@ const Contact = () => {
                     type="checkbox"
                     id="permission"
                     name="permission"
-                    defaultChecked
                     required
                     aria-invalid={fieldErrors.permission ? 'true' : undefined}
                     aria-describedby={fieldErrors.permission ? 'permission-error' : undefined}

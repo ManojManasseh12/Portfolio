@@ -212,31 +212,6 @@ const ProjectCard = ({ project, onOpen, showSculpture }) => {
           </a>
         )}
 
-        {/* Frontend Demo (Karigar) */}
-        {project.links?.frontendDemo && (
-          <a 
-            href={project.links.frontendDemo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden items-center gap-2 rounded-full bg-brand px-4 py-2 text-sm font-semibold text-navy transition-all duration-[var(--motion-standard)] ease-out-expo hover:bg-brand-400 hover:shadow-[0_0_20px_rgba(82,222,197,0.2)] active:scale-95 md:inline-flex"
-          >
-            <ExternalLinkIcon />
-            Frontend Demo
-          </a>
-        )}
-
-        {/* Backend API (Karigar) */}
-        {project.links?.backendApi && (
-          <a 
-            href={project.links.backendApi}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition-all duration-[var(--motion-standard)] ease-out-expo hover:bg-white/20 active:scale-95 md:inline-flex"
-          >
-            <ExternalLinkIcon />
-            Backend API
-          </a>
-        )}
       </div>
         </div>
       </div>

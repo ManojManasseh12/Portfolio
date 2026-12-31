@@ -53,7 +53,7 @@ const TagCard = ({
       data-tag-card=""
       className={`w-full rounded-[2rem] p-2 relative flex flex-col items-center hover:scale-[1.02] transition-all duration-[var(--motion-reveal)] ease-out-expo ${
         active
-          ? 'bg-surface-active border-brand-400 shadow-[0_20px_50px_rgba(82,222,197,0.16)]'
+          ? 'border border-brand-400 bg-surface-active shadow-[0_20px_50px_rgba(82,222,197,0.16)]'
           : 'bg-surface border border-white/10 shadow-[0_15px_40px_rgba(0,0,0,0.18)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.3)]'
       }`}
     >
@@ -209,7 +209,7 @@ const Services = () => {
             <>
               {skillsContent.heading}
               {/* Hand-drawn arrow */}
-              <svg className="absolute -bottom-10 right-10 w-12 h-12 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="absolute -bottom-10 right-10 w-12 h-12 text-brand/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" className="hidden" />
                 <path d="M4 4 Q 10 10 15 15 M 15 15 L 10 15 M 15 15 L 15 10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>

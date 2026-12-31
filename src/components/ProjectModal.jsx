@@ -119,20 +119,6 @@ const ProjectModal = ({ project, thumbnail, onClose }) => {
           primary: true,
           icon: <ExternalIcon />,
         },
-        project.links?.frontendDemo && {
-          key: 'frontendDemo',
-          label: 'Frontend Demo',
-          href: project.links.frontendDemo,
-          primary: true,
-          icon: <ExternalIcon />,
-        },
-        project.links?.backendApi && {
-          key: 'backendApi',
-          label: 'Backend API',
-          href: project.links.backendApi,
-          primary: false,
-          icon: <ExternalIcon />,
-        },
       ].filter(Boolean)
     : [];
 

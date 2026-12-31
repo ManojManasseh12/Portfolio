@@ -64,7 +64,7 @@ const About = () => {
                         src={avatarFormal}
                         alt={`${personalInfo.name} — formal portrait`}
                         decoding="async"
-                        className="absolute inset-0 w-full h-full object-cover object-center opacity-0 scale-110 transition-all duration-700 group-hover:opacity-100 group-hover:scale-100 bg-slate-100"
+                        className="absolute inset-0 w-full h-full object-cover object-top opacity-0 scale-110 transition-all duration-700 group-hover:opacity-100 group-hover:scale-100 bg-slate-100"
                       />
                     )}
                   </div>

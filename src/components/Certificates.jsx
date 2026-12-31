@@ -6,7 +6,7 @@ const CertificateCard = ({ cert, aosDelay }) => (
   <div
     data-aos="zoom-in"
     data-aos-delay={aosDelay}
-    className="bg-black/20 backdrop-blur-sm rounded-2xl p-5 border border-white/10 hover:border-white/25 hover:scale-105 hover:shadow-[0_15px_40px_rgba(0,0,0,0.3)] transition-all duration-500 cursor-default group"
+    className="bg-white/5 rounded-2xl p-5 border border-white/10 hover:border-brand/30 hover:bg-white/[0.07] hover:scale-[1.02] hover:shadow-[0_15px_40px_rgba(0,0,0,0.25)] transition-all duration-300 cursor-default group"
   >
     <div className="flex items-start gap-4">
       <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/5 text-brand group-hover:scale-110 transition-transform duration-300">
@@ -26,7 +26,7 @@ const CertificateCard = ({ cert, aosDelay }) => (
 
 const Certificates = () => {
   return (
-    <section id="certifications" className="pt-20 pb-24 px-6 md:px-12 w-full relative overflow-hidden font-sans">
+    <section id="certifications" className="section-backdrop pt-20 pb-24 px-6 md:px-12 w-full relative overflow-hidden font-sans">
       <div className="max-w-6xl mx-auto relative z-20">
         {/* Header */}
         <SectionHeader

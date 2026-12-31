@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { projects, socialLinks } from '../data/portfolioData';
 import Icon from './Icons';
+import ProjectEmblem from './ProjectEmblem';
 import ProjectModal from './ProjectModal';
+import ProjectSculpture from './ProjectSculpture';
 import SectionHeader from './SectionHeader';
 import Spotlight from './Spotlight';
 
@@ -11,6 +13,30 @@ const thumbsById = Object.fromEntries(
   Object.entries(thumbnails).map(([path, url]) => [path.split('/').pop().replace(/\.[^.]+$/, ''), url])
 );
 const thumbFor = (id) => thumbsById[id];
+
+const DESKTOP_QUERY = '(min-width: 1024px)';
+const SCULPTURE_SIZE = 220;
+
+const useMediaQuery = (query) => {
+  const [matches, setMatches] = useState(() =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia(query).matches
+      : false,
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return undefined;
+    }
+    const mediaQuery = window.matchMedia(query);
+    const handleChange = () => setMatches(mediaQuery.matches);
+    handleChange();
+    mediaQuery.addEventListener?.('change', handleChange);
+    return () => mediaQuery.removeEventListener?.('change', handleChange);
+  }, [query]);
+
+  return matches;
+};
 
 const GitHubIcon = () => (
   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -24,7 +50,7 @@ const ExternalLinkIcon = () => (
   </svg>
 );
 
-const ProjectCard = ({ project, onOpen }) => {
+const ProjectCard = ({ project, onOpen, showSculpture }) => {
   const thumbnail = thumbFor(project.id);
   return (
     <div
@@ -35,85 +61,109 @@ const ProjectCard = ({ project, onOpen }) => {
           : 'bg-white/10 hover:bg-white/20'
       }`}
     >
-      <div className={`relative overflow-hidden rounded-2xl p-6 md:p-8 h-full backdrop-blur-md transition-all duration-500 ${
+      <div className={`relative overflow-hidden rounded-2xl p-4 md:p-8 h-full transition-all duration-500 ${
         project.isFlagship 
           ? 'bg-surface-deep/95 group-hover:bg-surface-deep/90' 
           : 'bg-surface-alt/90 group-hover:bg-surface-alt/80'
       }`}>
       <Spotlight />
-      <div className="relative z-10 flex flex-col md:flex-row gap-6 md:gap-8 items-start">
+      <div className="relative z-10 flex flex-col md:flex-row items-start lg:items-center gap-4 md:gap-8">
 
-        {/* Thumbnail or code-native project cover — right side on desktop, on top on mobile */}
-        {thumbnail ? (
-          <div className="relative overflow-hidden rounded-xl border border-white/10 shadow-lg shrink-0 w-full md:w-56 lg:w-72 md:order-2">
-            <img
-              src={thumbnail}
-              alt={`${project.title} — project thumbnail`}
-              loading="lazy"
-              decoding="async"
-              width={1200}
-              height={675}
-              className="w-full aspect-video object-cover transition-transform duration-[var(--motion-reveal)] ease-out-expo group-hover:scale-105"
-            />
-          </div>
-        ) : (
-          <div
-            aria-hidden="true"
-            className="relative flex aspect-video w-full shrink-0 flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-surface-deep p-5 shadow-lg md:order-2 md:w-56 lg:w-72"
-          >
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(82,222,197,0.18),transparent_55%)]" />
-            <div className="relative flex items-center justify-between">
-              <span className="rounded-full border border-brand/30 bg-brand/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-brand-300">
-                Project {project.number}
-              </span>
-              <Icon name="code" className="h-4 w-4 text-brand/80" />
+        {/* Particle sculpture sits to the left of the 16:9 cover on desktop; the cover is on top below lg */}
+        <div className="flex w-full shrink-0 flex-col md:order-2 md:w-56 lg:w-auto lg:flex-row lg:items-start lg:gap-4">
+          {showSculpture && (
+            <div
+              data-project-sculpture-slot={project.id}
+              className="flex shrink-0 items-center justify-center lg:w-[220px]"
+            >
+              <ProjectSculpture projectId={project.id} size={SCULPTURE_SIZE} />
             </div>
-            <div className="relative">
-              <p className="text-base font-black leading-tight text-white lg:text-lg">
-                {project.title}
-              </p>
-              <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/55">
-                {project.techTags.slice(0, 3).join(' · ')}
-              </p>
+          )}
+
+          {thumbnail ? (
+            <div className="relative w-full shrink-0 overflow-hidden rounded-xl border border-white/10 shadow-lg lg:w-72">
+              <img
+                src={thumbnail}
+                alt={`${project.title} — project thumbnail`}
+                loading="lazy"
+                decoding="async"
+                width={1200}
+                height={675}
+                className="w-full aspect-video object-cover transition-transform duration-[var(--motion-reveal)] ease-out-expo group-hover:scale-105"
+              />
+              <ProjectEmblem
+                projectId={project.id}
+                className="absolute right-2.5 top-2.5 h-11 w-11 lg:hidden"
+              />
             </div>
-          </div>
-        )}
+          ) : (
+            <div
+              aria-hidden="true"
+              className="relative flex aspect-video w-full shrink-0 flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-surface-deep p-4 shadow-lg md:p-5 lg:w-72"
+            >
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(82,222,197,0.18),transparent_55%)]" />
+              <div className="relative flex items-center justify-between">
+                <span className="rounded-full border border-brand/30 bg-brand/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-brand-300">
+                  Project {project.number}
+                </span>
+                <Icon name="code" className="hidden h-4 w-4 text-brand/80 lg:block" />
+              </div>
+              <ProjectEmblem
+                projectId={project.id}
+                className="absolute right-3 top-3 h-10 w-10 lg:hidden"
+              />
+              <div className="relative">
+                <p className="text-base font-black leading-tight text-white lg:text-lg">
+                  {project.title}
+                </p>
+                <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/55">
+                  {project.techTags.slice(0, 3).join(' · ')}
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
 
         <div className="flex-1 min-w-0">
       {/* Badge */}
       {project.badge && (
-        <span className="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-brand-400 bg-brand-500/10 px-3 py-1 rounded-full border border-brand-500/20 mb-4">
+        <span className="mb-2 inline-flex items-center gap-2 rounded-full border border-brand-500/20 bg-brand-500/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-brand-400 md:mb-4">
           {project.badgeIcon && <Icon name={project.badgeIcon} className="w-3.5 h-3.5" />}
           {project.badge}
         </span>
       )}
 
       {/* Number + Title */}
-      <div className="flex items-baseline gap-4 mb-4">
-        <span className="text-5xl font-black text-white/10 font-serif italic">{project.number}</span>
-        <h3 className="text-2xl md:text-3xl font-black text-white tracking-tight">{project.title}</h3>
+      <div className="mb-2 flex items-baseline gap-3 md:mb-4 md:gap-4">
+        <span className="text-3xl md:text-5xl font-black text-white/10 font-serif italic">{project.number}</span>
+        <h3 className="text-xl md:text-3xl font-black text-white tracking-tight">{project.title}</h3>
       </div>
 
       {/* Description */}
-      <p className="text-white/70 text-sm md:text-base leading-relaxed mb-6 max-w-2xl font-medium">
+      <p className="mb-4 line-clamp-3 max-w-2xl text-sm font-medium leading-relaxed text-white/70 md:mb-6 md:line-clamp-none md:text-base">
         {project.description}
       </p>
 
       {/* Tech Tags */}
-      <div className="flex flex-wrap gap-2 mb-8">
-        {project.techTags.map((tag) => (
+      <div className="mb-4 flex flex-wrap gap-2 md:mb-8">
+        {project.techTags.map((tag, index) => (
           <span 
             key={tag}
-            className="px-3 py-1 text-xs font-bold text-white/70 bg-white/5 rounded-full border border-white/10 hover:bg-brand-500/20 hover:border-brand-500/30 hover:text-brand-300 transition-all duration-300 cursor-default"
+            className={`${index >= 3 ? 'hidden md:inline-flex' : 'inline-flex'} items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-bold text-white/70 transition-all duration-300 hover:border-brand-500/30 hover:bg-brand-500/20 hover:text-brand-300 cursor-default`}
           >
             {tag}
           </span>
         ))}
+        {project.techTags.length > 3 && (
+          <span className="inline-flex items-center rounded-full border border-brand-500/20 bg-brand-500/10 px-3 py-1 text-xs font-bold text-brand-300 md:hidden">
+            +{project.techTags.length - 3}
+          </span>
+        )}
       </div>
 
       {/* Private / client-owned note */}
       {project.note && (
-        <div className="flex items-start gap-2 mt-5 text-white/60">
+        <div className="mt-5 hidden items-start gap-2 text-white/60 md:flex">
           <svg className="w-3.5 h-3.5 mt-[3px] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>
@@ -128,7 +178,7 @@ const ProjectCard = ({ project, onOpen }) => {
           onClick={() => onOpen(project)}
           aria-haspopup="dialog"
           data-project-details={project.id}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brand-500/30 bg-brand-500/10 text-brand-300 text-sm font-semibold hover:bg-brand hover:text-navy active:scale-95 transition-all duration-[var(--motion-standard)] ease-out-expo"
+          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-brand-500/30 bg-brand-500/10 px-4 py-2 text-sm font-semibold text-brand-300 transition-all duration-[var(--motion-standard)] ease-out-expo hover:bg-brand hover:text-navy active:scale-95 md:min-h-0 md:w-auto"
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 17L17 7M17 7H9M17 7v8" />
@@ -142,7 +192,7 @@ const ProjectCard = ({ project, onOpen }) => {
             href={project.links.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white text-sm font-semibold hover:bg-white hover:text-black active:scale-95 transition-all duration-[var(--motion-standard)] ease-out-expo group/btn"
+            className="hidden items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition-all duration-[var(--motion-standard)] ease-out-expo hover:bg-white hover:text-black active:scale-95 md:inline-flex group/btn"
           >
             <GitHubIcon />
             GitHub
@@ -155,7 +205,7 @@ const ProjectCard = ({ project, onOpen }) => {
             href={project.links.demo}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-[var(--motion-standard)] ease-out-expo active:scale-95 bg-brand text-navy hover:bg-brand-400 hover:shadow-[0_0_20px_rgba(82,222,197,0.2)]"
+            className="hidden items-center gap-2 rounded-full bg-brand px-4 py-2 text-sm font-semibold text-navy transition-all duration-[var(--motion-standard)] ease-out-expo hover:bg-brand-400 hover:shadow-[0_0_20px_rgba(82,222,197,0.2)] active:scale-95 md:inline-flex"
           >
             <ExternalLinkIcon />
             Live Demo
@@ -168,7 +218,7 @@ const ProjectCard = ({ project, onOpen }) => {
             href={project.links.frontendDemo}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 rounded-full bg-brand text-navy text-sm font-semibold hover:bg-brand-400 hover:shadow-[0_0_20px_rgba(82,222,197,0.2)] active:scale-95 transition-all duration-[var(--motion-standard)] ease-out-expo"
+            className="hidden items-center gap-2 rounded-full bg-brand px-4 py-2 text-sm font-semibold text-navy transition-all duration-[var(--motion-standard)] ease-out-expo hover:bg-brand-400 hover:shadow-[0_0_20px_rgba(82,222,197,0.2)] active:scale-95 md:inline-flex"
           >
             <ExternalLinkIcon />
             Frontend Demo
@@ -181,7 +231,7 @@ const ProjectCard = ({ project, onOpen }) => {
             href={project.links.backendApi}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white text-sm font-semibold hover:bg-white/20 active:scale-95 transition-all duration-[var(--motion-standard)] ease-out-expo"
+            className="hidden items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition-all duration-[var(--motion-standard)] ease-out-expo hover:bg-white/20 active:scale-95 md:inline-flex"
           >
             <ExternalLinkIcon />
             Backend API
@@ -197,6 +247,7 @@ const ProjectCard = ({ project, onOpen }) => {
 
 const Projects = () => {
   const [activeProject, setActiveProject] = useState(null);
+  const isDesktop = useMediaQuery(DESKTOP_QUERY);
 
   const openProject = useCallback((project) => setActiveProject(project), []);
   const closeProject = useCallback(() => setActiveProject(null), []);
@@ -214,24 +265,25 @@ const Projects = () => {
   }, []);
 
   return (
-    <section id="projects" className="bg-navy pt-20 pb-24 px-6 md:px-12 w-full relative overflow-hidden font-sans bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:80px_80px]">
-      <div className="max-w-6xl mx-auto">
+    <section id="projects" className="section-backdrop pt-20 pb-24 px-6 md:px-12 w-full relative overflow-hidden font-sans">
+      <div className="max-w-7xl mx-auto relative">
         
         {/* Header */}
         <SectionHeader
           eyebrow="Featured Projects"
           title={<>Work that speaks <br className="hidden md:block" />for itself</>}
           description="A selection of work spanning React.js frontends, CRM/ERP workflows, Generative AI and machine learning."
-          className="mb-10 md:mb-12"
+          className="mb-8 md:mb-12"
         />
 
         {/* Project Cards */}
-        <div data-aos="fade-up" className="flex flex-col gap-5 md:gap-7">
+        <div data-aos="fade-up" className="flex flex-col gap-3 md:gap-7">
           {projects.map((project) => (
             <ProjectCard
               key={project.id}
               project={project}
               onOpen={openProject}
+              showSculpture={isDesktop}
             />
           ))}
         </div>

@@ -4,7 +4,7 @@ import CountUp from './CountUp';
 
 const Education = () => {
   return (
-    <section id="education" className="pt-20 pb-24 px-6 md:px-12 w-full relative overflow-hidden font-sans">
+    <section id="education" className="section-backdrop pt-20 pb-24 px-6 md:px-12 w-full relative overflow-hidden font-sans">
       <div className="max-w-6xl mx-auto relative z-20">
         <SectionHeader
           eyebrow="Academic Foundation"
@@ -15,7 +15,7 @@ const Education = () => {
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-7">
-          <div data-aos="fade-up" className="bg-black/20 backdrop-blur-md border border-white/10 rounded-3xl p-8">
+          <div data-aos="fade-up" className="bg-white/5 border border-white/10 rounded-3xl p-8 transition-colors duration-300 hover:border-brand/30 hover:bg-white/[0.07]">
             <p className="text-white/70 text-xs font-bold uppercase tracking-widest mb-3">Degree</p>
             <h3 className="text-white text-2xl font-black mb-2">{education.degree}</h3>
             <p className="text-brand-100 font-semibold mb-4">{education.institution}</p>
@@ -25,7 +25,7 @@ const Education = () => {
             </div>
           </div>
 
-          <div data-aos="fade-up" data-aos-delay="150" className="bg-black/20 backdrop-blur-md border border-white/10 rounded-3xl p-8">
+          <div data-aos="fade-up" data-aos-delay="150" className="bg-white/5 border border-white/10 rounded-3xl p-8 transition-colors duration-300 hover:border-brand/30 hover:bg-white/[0.07]">
             <p className="text-white/70 text-xs font-bold uppercase tracking-widest mb-3">Languages</p>
             <ul className="text-white/90 text-sm font-medium space-y-3 list-disc pl-5">
               {education.languages.map((lang) => (

@@ -171,7 +171,7 @@ const Navbar = () => {
             aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={isOpen}
             aria-controls="mobile-navigation"
-            className="text-white rounded-md p-2 transition-transform duration-[var(--motion-micro)] ease-out-expo active:scale-90"
+            className="inline-flex h-11 w-11 items-center justify-center text-white rounded-md transition-transform duration-[var(--motion-micro)] ease-out-expo active:scale-90"
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {isOpen ? (
@@ -200,7 +200,7 @@ const Navbar = () => {
               href={link.id === 'hero' ? '#' : `#${link.id}`}
               onClick={(e) => { handleNavClick(e, link); setIsOpen(false); }}
               aria-current={activeSection === link.id ? 'location' : undefined}
-              className={`font-bold text-lg border-b border-white/20 pb-2 transition-colors cursor-pointer hover:text-brand ${
+              className={`flex min-h-11 items-center font-bold text-lg border-b border-white/20 transition-colors cursor-pointer hover:text-brand ${
                 activeSection === link.id ? 'text-brand' : 'text-white'
               }`}
             >
@@ -211,7 +211,7 @@ const Navbar = () => {
              <a
                href="#contact"
                onClick={(e) => { handleHireMe(e); setIsOpen(false); }}
-               className="inline-block px-6 py-3 rounded-full bg-white text-brand-700 font-black hover:bg-brand hover:text-navy transition-colors duration-[var(--motion-standard)] ease-out-expo active:scale-95 w-full text-center shadow-lg cursor-pointer"
+               className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-white px-6 py-3 text-center font-black text-brand-700 shadow-lg transition-colors duration-[var(--motion-standard)] ease-out-expo hover:bg-brand hover:text-navy active:scale-95 cursor-pointer"
              >
                Hire Me
              </a>

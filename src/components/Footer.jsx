@@ -8,10 +8,7 @@ const Footer = ({ onOpenPalette }) => {
       : 'Ctrl K';
 
   return (
-    <footer className="relative bg-navy text-white overflow-hidden border-t border-white/10 font-sans">
-      {/* Subtle ambient glow */}
-      <div className="absolute top-0 left-1/4 w-[400px] h-[200px] bg-brand-600/8 rounded-full blur-[120px] pointer-events-none" />
-
+    <footer className="section-backdrop relative text-white overflow-hidden border-t border-white/10 font-sans">
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 pt-10 pb-8 relative z-10">
         {/* Compact Info Row */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">

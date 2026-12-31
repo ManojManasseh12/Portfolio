@@ -217,7 +217,7 @@ const ProjectModal = ({ project, thumbnail, onClose }) => {
                 onClick={onClose}
                 aria-label="Close project details"
                 data-modal-close=""
-                className="shrink-0 cursor-pointer rounded-full border border-white/15 bg-white/5 p-2.5 text-white/80 transition-all duration-[var(--motion-standard)] ease-out-expo hover:bg-white hover:text-navy active:scale-95"
+                className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/80 transition-all duration-[var(--motion-standard)] ease-out-expo hover:bg-white hover:text-navy active:scale-95"
               >
                 <CloseIcon />
               </button>
@@ -300,7 +300,7 @@ const ProjectModal = ({ project, thumbnail, onClose }) => {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all duration-[var(--motion-standard)] ease-out-expo active:scale-95 ${
+                      className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all duration-[var(--motion-standard)] ease-out-expo active:scale-95 md:min-h-0 ${
                         link.primary
                           ? 'bg-brand text-navy hover:bg-brand-400 hover:shadow-[0_0_20px_rgba(82,222,197,0.2)]'
                           : 'border border-white/20 bg-white/10 text-white hover:bg-white hover:text-black'

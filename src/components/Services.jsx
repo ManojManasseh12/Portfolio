@@ -33,8 +33,22 @@ const TagCard = ({
   <div
     data-aos={aosType || 'fade-up'}
     data-aos-delay={aosDelay}
-    className={`w-72 sm:w-80 z-10 ${className}`}
+    className={`relative w-full max-w-[20rem] sm:w-80 z-10 ${className}`}
   >
+    <span
+      aria-hidden="true"
+      className={`lg:hidden pointer-events-none absolute -left-[2rem] top-8 z-20 flex h-4 w-4 items-center justify-center rounded-full border bg-navy transition-colors duration-500 ${
+        active
+          ? 'border-brand shadow-[0_0_14px_rgba(82,222,197,0.4)]'
+          : 'border-brand/40'
+      }`}
+    >
+      <span
+        className={`h-1.5 w-1.5 rounded-full transition-colors duration-500 ${
+          active ? 'bg-brand' : 'bg-brand/50'
+        }`}
+      />
+    </span>
     <div
       data-tag-card=""
       className={`w-full rounded-[2rem] p-2 relative flex flex-col items-center hover:scale-[1.02] transition-all duration-[var(--motion-reveal)] ease-out-expo ${
@@ -50,19 +64,19 @@ const TagCard = ({
 
     {/* Inner container */}
     <div
-      className={`w-full h-full rounded-[1.5rem] mt-8 p-8 flex flex-col min-h-[220px] transition-colors duration-[var(--motion-reveal)] ease-out-expo ${
+      className={`w-full h-full rounded-[1.5rem] mt-8 p-4 md:p-8 flex flex-col min-h-0 md:min-h-[220px] transition-colors duration-[var(--motion-reveal)] ease-out-expo ${
         active ? 'bg-brand-900/40' : 'bg-navy'
       }`}
     >
       <span
-        className={`text-xl font-bold mb-2 font-serif italic transition-colors duration-[var(--motion-reveal)] ease-out-expo ${
+        className={`text-lg md:text-xl font-bold mb-1 md:mb-2 font-serif italic transition-colors duration-[var(--motion-reveal)] ease-out-expo ${
           active ? 'text-brand-200' : 'text-white/55'
         }`}
       >
         {number}
       </span>
 
-      <h3 className="text-2xl font-black mb-3 tracking-tight transition-colors duration-[var(--motion-reveal)] ease-out-expo text-white">
+      <h3 className="text-xl md:text-2xl font-black mb-2 md:mb-3 tracking-tight transition-colors duration-[var(--motion-reveal)] ease-out-expo text-white">
         {title}
       </h3>
 
@@ -184,7 +198,7 @@ const Services = () => {
     <section
       id="process"
       ref={sectionRef}
-      className="pt-20 pb-24 px-6 md:px-12 w-full relative overflow-hidden font-sans bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:80px_80px]"
+      className="section-backdrop pt-20 pb-24 px-6 md:px-12 w-full relative overflow-hidden font-sans"
     >
       <div className="max-w-6xl mx-auto relative lg:h-[1320px]">
 
@@ -204,7 +218,7 @@ const Services = () => {
           description={skillsContent.description}
           titleClassName="relative"
           descriptionClassName="max-w-sm"
-          className="lg:absolute lg:top-10 lg:left-0 lg:w-[450px] z-20 mb-12 lg:mb-0"
+          className="lg:absolute lg:top-10 lg:left-0 lg:w-[450px] z-20 mb-8 md:mb-12 lg:mb-0"
         />
 
         {/* Desktop SVG Animated Dashed Line */}
@@ -256,42 +270,21 @@ const Services = () => {
           </motion.g>
         </svg>
 
-        {/* Mobile Animated Vertical Dashed Line */}
-        <svg
-          className="lg:hidden absolute top-0 left-[50%] -translate-x-1/2 w-4 h-[100%] pointer-events-none z-0"
-          viewBox="0 0 4 100"
-          preserveAspectRatio="none"
-        >
-          <defs>
-            <filter id="glow-mobile">
-              <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
-              <feMerge>
-                <feMergeNode in="coloredBlur"/>
-                <feMergeNode in="SourceGraphic"/>
-              </feMerge>
-            </filter>
-          </defs>
-          <motion.path
-            d="M 2,0 L 2,100"
-            fill="none"
-            stroke="var(--color-brand)"
-            strokeWidth="4"
-            strokeDasharray="4 6"
-            style={{ pathLength }}
-            vectorEffect="non-scaling-stroke"
-            filter="url(#glow-mobile)"
-          />
-        </svg>
-
         {/* Cards Container */}
-        <div className="flex flex-col gap-5 md:gap-8 items-center lg:block relative z-10 w-full pt-4 lg:pt-0 pb-8 lg:pb-0">
+        <div className="flex flex-col gap-4 md:gap-8 items-stretch lg:items-center lg:block relative z-10 w-full pt-2 lg:pt-0 pb-4 lg:pb-0 pl-9 lg:pl-0">
+
+          {/* Mobile/tablet visible rail beside the cards (desktop keeps the SVG path) */}
+          <div
+            aria-hidden="true"
+            className="lg:hidden pointer-events-none absolute left-[11px] top-4 bottom-4 w-[2px] rounded-full bg-gradient-to-b from-brand/75 via-brand/35 to-brand/10"
+          />
 
           {skillsContent.cards.map((card, index) => {
             const positions = [
-              "lg:absolute lg:top-[220px] lg:right-[10%] rotate-2 lg:rotate-6",
-              "lg:absolute lg:top-[510px] lg:left-[10%] -rotate-2 lg:-rotate-6",
-              "lg:absolute lg:top-[760px] lg:right-[15%] rotate-1 lg:rotate-3",
-              "lg:absolute lg:top-[1000px] lg:left-[25%] -rotate-1 lg:-rotate-3",
+              "lg:absolute lg:top-[220px] lg:right-[10%] lg:rotate-6",
+              "lg:absolute lg:top-[510px] lg:left-[10%] lg:-rotate-6",
+              "lg:absolute lg:top-[760px] lg:right-[15%] lg:rotate-3",
+              "lg:absolute lg:top-[1000px] lg:left-[25%] lg:-rotate-3",
             ];
             const aosTypes = ["fade-left", "fade-right", "fade-left", "fade-right"];
             const aosDelays = ["100", "200", "300", "400"];

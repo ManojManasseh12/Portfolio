@@ -79,6 +79,22 @@ section[id] {
   scroll-margin-top: 5rem;
 }
 
+/*
+ * Shared static backdrop for every section below the hero. A low-opacity teal
+ * wash and one consistent grid keep the navy/teal rhythm without stacked blur
+ * filters or extra animation layers.
+ */
+.section-backdrop {
+  background-color: var(--color-navy);
+  background-image:
+    radial-gradient(60% 45% at 12% 15%, rgba(53, 201, 177, 0.07), transparent 70%),
+    radial-gradient(55% 50% at 92% 90%, rgba(82, 222, 197, 0.045), transparent 72%),
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 80px 80px, 80px 80px;
+  background-position: 0 0, 0 0, center top, center top;
+}
+
 /* Cursor spotlight overlay (enabled only on fine, hover-capable pointers) */
 .spotlight {
   opacity: 0;
@@ -183,35 +199,10 @@ section[id] {
   }
 }
 
-/* Hero orbiting portrait badges (badges counter-rotate to stay upright) */
-.hero-orbit {
-  animation: heroOrbit 32s linear infinite;
-}
-
-.hero-orbit-badge {
-  animation: heroOrbitReverse 32s linear infinite;
-}
-
-.hero-orbit-badge--react {
-  top: 12%;
-  right: 3%;
-}
-
-.hero-orbit-badge--ai {
-  bottom: 12%;
-  left: 3%;
-}
-
-@keyframes heroOrbit {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes heroOrbitReverse {
-  to {
-    transform: rotate(-360deg);
-  }
+/* Hero text stays readable over the canvas particles (preview shadow). */
+#hero h1,
+#hero p {
+  text-shadow: 0 2px 12px #0b1220, 0 0 4px #0b1220;
 }
 
 [data-aos="drop-bounce"] {

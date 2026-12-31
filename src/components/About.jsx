@@ -31,10 +31,7 @@ const quickFacts = [
 
 const About = () => {
   return (
-    <section id="about" className="relative w-full overflow-hidden bg-navy pt-20 pb-24 px-6 md:px-12 font-sans">
-      {/* Ambient glow */}
-      <div className="absolute top-1/3 right-0 w-[420px] h-[420px] bg-brand/5 rounded-full blur-[140px] pointer-events-none" />
-
+    <section id="about" className="section-backdrop relative w-full overflow-hidden pt-20 pb-24 px-6 md:px-12 font-sans">
       <div className="max-w-6xl mx-auto grid md:grid-cols-[300px_1fr] lg:grid-cols-[320px_1fr] gap-12 lg:gap-16 items-start relative z-20">
 
         {/* Left Side: ID Badge + quick facts */}
@@ -82,7 +79,7 @@ const About = () => {
           </div>
 
           {/* Quick facts */}
-          <div className="w-full max-w-[270px] mt-8 rounded-2xl border border-white/10 bg-white/[0.03] divide-y divide-white/[0.06]">
+          <div className="w-full max-w-[270px] mt-8 rounded-2xl border border-white/10 bg-white/5 divide-y divide-white/10">
             {quickFacts.map((fact) => (
               <div key={fact.label} className="flex items-center gap-3 px-4 py-3">
                 <span className={`shrink-0 ${fact.highlight ? 'text-brand' : 'text-white/55'}`}>
@@ -123,7 +120,7 @@ const About = () => {
                   key={tech.name}
                   data-aos="zoom-in"
                   data-aos-delay={150 + i * 60}
-                  className="group flex flex-col items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.035] px-2 py-3.5 transition-colors duration-300 hover:border-brand/40 hover:bg-brand/[0.07]"
+                  className="group flex flex-col items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-2 py-3.5 transition-colors duration-300 hover:border-brand/40 hover:bg-brand/[0.07]"
                 >
                   <img
                     src={tech.icon.startsWith('http')

@@ -20,7 +20,7 @@ const SectionHeader = ({
   return (
     <div {...aosProps} className={`${centered ? 'text-center' : 'text-left'} ${className}`}>
       {eyebrow && (
-        <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-white/65 shadow-sm backdrop-blur-sm mb-6 md:text-xs">
+        <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-white/65 shadow-sm mb-6 md:text-xs">
           <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
           {eyebrow}
         </div>

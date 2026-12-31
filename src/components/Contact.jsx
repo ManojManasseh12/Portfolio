@@ -177,11 +177,8 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="bg-navy pt-20 md:pt-24 pb-20 md:pb-24 px-6 md:px-12 w-full relative overflow-hidden font-sans border-t border-white/10 scroll-mt-20 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:80px_80px]"
+      className="section-backdrop pt-20 md:pt-24 pb-20 md:pb-24 px-6 md:px-12 w-full relative overflow-hidden font-sans border-t border-white/10 scroll-mt-20"
     >
-      {/* Background ambient glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-brand-600/10 rounded-full blur-[180px] pointer-events-none" />
-
       <div className="max-w-6xl mx-auto relative z-10">
 
         <SectionHeader
@@ -384,7 +381,7 @@ const Contact = () => {
               <div
                 role={status === 'error' ? 'alert' : 'status'}
                 aria-live={status === 'error' ? 'assertive' : 'polite'}
-                className="text-xs font-semibold py-2.5 px-4 rounded-xl text-center bg-white/15 backdrop-blur-sm border border-white/20 text-white animate-fade-in motion-reduce:animate-none"
+                className="text-xs font-semibold py-2.5 px-4 rounded-xl text-center bg-white/15 border border-white/20 text-white animate-fade-in motion-reduce:animate-none"
               >
                 {feedback}
               </div>

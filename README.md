@@ -20,7 +20,7 @@ Everything (name, links, skills, experience, projects, certifications) lives in 
 
 - **Photos** — `src/assets/about/avatar.jpeg` (About badge) and `avatar-formal.jpeg` (hero portrait + hover on the badge). Replace to change.
 - **Hero video** — add `src/assets/hero/hero.mp4` to enable the background reel and play button. Until then, the hero shows the animated particle canvas over the CSS gradient/aurora background (reduced motion renders one static canvas frame).
-- **Resume** — replace `public/Manoj_R_Resume.pdf`.
+- **Resume** — replace `public/Manoj_R_Resume_v9.pdf` (or update `personalInfo.resumeUrl` in `portfolioData.js`).
 - **Project links** — set `links.github` / `links.demo` for each project in `portfolioData.js`; buttons appear automatically.
 - **Certificates link** — set `certificates.viewAllUrl` to show a "View All Certificates" button.
 

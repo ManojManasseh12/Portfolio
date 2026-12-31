@@ -13,7 +13,7 @@ export const personalInfo = {
   emails: {
     primary: "manojithesh1205@gmail.com",
   },
-  resumeUrl: "/Manoj_R_Resume.pdf",
+  resumeUrl: "/Manoj_R_Resume_v9.pdf",
 };
 
 export const socialLinks = {
